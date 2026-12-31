@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node test-teams.cjs && node test-daily.cjs && node test-timer.cjs && node test-room.cjs && node test-team-room.cjs && node test-accounts.cjs && node test-profile.cjs && node test-catalog.cjs && node test-football.cjs && node test-espn.cjs && node test-community.cjs && node test-settings.cjs",
+    "test": "node test-teams.cjs && node test-daily.cjs && node test-timer.cjs && node test-room.cjs && node test-team-room.cjs && node test-accounts.cjs && node test-profile.cjs && node test-catalog.cjs && node test-football.cjs && node test-espn.cjs && node test-community.cjs && node test-settings.cjs && node test-careers.cjs",
     "desktop": "electron desktop-main.cjs",
     "build:windows": "node build-desktop.mjs"
   },

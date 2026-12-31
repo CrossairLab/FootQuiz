@@ -10,7 +10,7 @@ const aliases={
   "Sergio Ramos":["Ramos"],"Marco van Basten":["Van Basten"],"Hellas Verona":["Verona"],"Atletico Madrid":["Atletico","Atletico de Madrid"],
   "Manchester United":["Man United","Manchester Utd"],"Manchester City":["Man City"],"Real Madrid":["Real"]
 };
-function labels(name){return [name,...(aliases[name]||[])]}
+function labels(name){return [name,...(aliases[name]||[]),...(typeof FootCareers!=="undefined"?FootCareers.extraAliases[name]||[]:[])]}
 function exact(name,query){return labels(name).some(s=>normalize(s)===normalize(query))}
 function rank(name,query){
   let q=normalize(query);if(!q)return Infinity;

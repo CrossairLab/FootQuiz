@@ -1,6 +1,6 @@
 const FootCatalog=(()=>{
   const qs=typeof module!=="undefined"&&module.exports?require("./questions.js"):questions;
-  function kind(q){return /club/i.test(q.q)?"club":/nazionale/i.test(q.q)?"nation":"player"}
+  function kind(q){return /^Nomina un calciatore/i.test(q.q)?"player":/^Nomina una nazionale/i.test(q.q)?"nation":"club"}
   const groups={player:new Set(),club:new Set(),nation:new Set()};
   qs.forEach(q=>q.a.forEach(a=>groups[kind(q)].add(a[0])));
   const extras={
@@ -12,6 +12,8 @@ const FootCatalog=(()=>{
   extras.player.push("Franz Beckenbauer","Gianni Rivera","Kevin Keegan","Bobby Charlton","Eusébio","Omar Sívori","Flórián Albert","Allan Simonsen","Franco Baresi","Mauro Tassotti","Daniele Massaro","Zvonimir Boban","Frank Rijkaard","Leonardo Bonucci","Federico Chiesa","Nicolò Barella","Marco Verratti","Antonio Di Natale","Alberto Gilardino","Vincenzo Iaquinta","Fabio Grosso","Gennaro Gattuso","Filippo Inzaghi","Alessandro Nesta","Christian Vieri","Francesco Totti","Gabriel Batistuta","Hernán Crespo","Sergio Agüero","Ángel Di María","Karim Benzema","Thierry Henry","Patrick Vieira","Zlatan Ibrahimović","Marco Reus","Miroslav Klose","Thomas Müller","Gerd Müller","Carlos Alberto","Jairzinho","Vavá","Helmut Rahn","Ferenc Puskás","Max Morlock","Juan Schiaffino","Alcides Ghiggia","Dino Zoff","Giuseppe Meazza","Gianni Riva","Gigi Riva","Sandro Mazzola","Roberto Boninsegna","Luigi Riva","Gianfranco Zola","Francesco Graziani","Giancarlo Antognoni","Salvatore Schillaci","Didier Deschamps","Lilian Thuram","Fabio Cannavaro","Neymar Jr","Lionel Messi");
   extras.nation.push("Costa Rica","Tunisia","Ghana","Serbia","Camerun","Ecuador","Messico","Arabia Saudita","Iran","Qatar","Sudafrica","Grecia","Islanda","Bosnia ed Erzegovina","Slovenia","Slovacchia","Repubblica Ceca","Romania","Ungheria","Ucraina","Galles","Scozia","Irlanda","Finlandia","Svezia","Norvegia","Nigeria","Costa d’Avorio","Algeria","Egitto","Perù","Cile","Paraguay","Australia","Nuova Zelanda","Panama","Giamaica","Honduras");  Object.keys(extras).forEach(k=>extras[k].forEach(n=>groups[k].add(n)));
   const settings=typeof module!=="undefined"&&module.exports?require("./quiz-settings.js"):typeof FootQuizSettings!=="undefined"?FootQuizSettings:null;
+  const careers=typeof module!=="undefined"&&module.exports?require("./careers.js"):typeof FootCareers!=="undefined"?FootCareers:null;
+  if(careers){for(const p of careers.players.values())groups.player.add(p.name);for(const c of careers.clubs.values())groups.club.add(c.name)}
   if(settings)settings.bank().forEach(q=>q.a.forEach(([n])=>groups[kind(q)].add(n)));
   ["Gonzalo Higuaín","Rangers","Celtic","Aberdeen","Hearts","Hibernian","Dundee","Dundee United","Kilmarnock","Motherwell","St Mirren","St Johnstone","Ross County","Partick Thistle","Falkirk"].forEach(n=>groups[n==="Gonzalo Higuaín"?"player":"club"].add(n));
   const normalize=name=>String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");

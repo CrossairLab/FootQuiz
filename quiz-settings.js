@@ -56,33 +56,66 @@ const FootQuizSettings=(()=>{
  const levels=["easy","normal","hard"],rounds=[3,5,7,10];
  const shuffle=(a,random=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  function normalize(s={}){return {level:levels.includes(s.level)?s.level:"normal",theme:Object.hasOwn(themes,s.theme)?s.theme:"all",rounds:rounds.includes(Number(s.rounds))?Number(s.rounds):5}}
+ const extraThemeClubs={
+  serieA:["Bologna","Brescia","Atalanta","Parma","Lazio","Genoa","Sampdoria","Palermo","Como","Fiorentina","Udinese","Cagliari","Bari","Hellas Verona","Empoli","Torino","Inter","Milan","Juventus","Roma","Napoli"],
+  liga:["Maiorca","Real Zaragoza","Real Sociedad","Villarreal","Valencia","Siviglia","Real Madrid","Barcellona","Atlético Madrid","Espanyol","Celta Vigo","Las Palmas","Eibar"],
+  premier:["Tottenham","Arsenal","Liverpool","Chelsea","Manchester United","Manchester City","Leicester City","Everton","West Ham","Newcastle United","Aston Villa","Southampton","Norwich City","West Bromwich Albion","Crystal Palace","Nottingham Forest"],
+  bundes:["Bayern Monaco","Borussia Dortmund","Bayer Leverkusen","Schalke 04","Werder Brema","Amburgo","Stoccarda","Borussia Mönchengladbach","Wolfsburg","Colonia","Kaiserslautern"],
+  ligue1:["Paris Saint-Germain","Marsiglia","Olympique Marsiglia","Lione","Monaco","Lille","Bordeaux","Nantes","Montpellier","Auxerre","Metz","Nice","Nizza"],
+  scotland:["Rangers","Celtic","Aberdeen","Hearts","Hibernian","Dundee United","Dundee","Kilmarnock","Motherwell","St Mirren","St Johnstone","Ross County","Partick Thistle","Falkirk"]
+ };
+ const careerData=()=>typeof module!=="undefined"&&module.exports?require("./careers.js"):typeof FootCareers!=="undefined"?FootCareers:null;
+ function themeClubs(key){
+  const c=careerData(),names=[...(rosters[key]||[]).map(r=>r[0]),...(extraThemeClubs[key]||[])];
+  return new Set(names.map(n=>c?.findClub(n)?.name||n).map(n=>c?.norm(n)||n));
+ }
  function bank(theme="all"){
-  const keys=theme==="all"?Object.keys(rosters):[theme].filter(k=>rosters[k]);
+  const c=careerData();if(!c)return [];
+  const allowed=theme==="all"?null:themeClubs(theme),inTheme=n=>!allowed||allowed.has(c.norm(n));
+  const points=(n,i)=>Math.min(5,1+Math.floor(i/2));
   let out=[];
-  for(const key of keys){
-   const list=rosters[key],label=themes[key].label,players=new Map();
-   list.forEach(([club,...names],i)=>{
-    out.push({q:"Nomina un calciatore che ha giocato in questa squadra: "+club+".",level:levels[i%3],a:names.map((n,j)=>[n,Math.min(5,j+1)])});
-    names.forEach((name,j)=>{
-     if(!players.has(name))players.set(name,{level:levels[Math.floor(j/2)],clubs:[]});
-     players.get(name).clubs.push(club);
-    });
-   });
-   for(const [name,p] of players){
-    out.push({q:"Nomina un club del tema "+label+" in cui ha giocato "+name+".",level:p.level,a:p.clubs.map((c,i)=>[c,Math.min(5,i+1)])});
+  for(const club of c.clubs.values()){
+   if(!inTheme(club.name))continue;
+   const a=club.players.map((n,i)=>[n,points(n,i)]);
+   if(a.length>=2)out.push({q:"Nomina un calciatore che ha giocato nel club "+club.name+".",level:a.length>=5?"easy":"normal",a});
+  }
+  for(const player of c.players.values()){
+   const clubs=player.clubs.filter(inTheme);
+   if(clubs.length<2)continue;
+   out.push({q:theme==="all"?"Nomina un club in cui ha giocato "+player.name+".":"Nomina un club del tema "+themes[theme].label+" in cui ha giocato "+player.name+".",level:clubs.length>=4?"normal":"hard",a:clubs.map((n,i)=>[n,points(n,i)])});
+  }
+  const pairs=new Map();
+  for(const player of c.players.values()){
+   const clubs=player.clubs.filter(inTheme).sort((a,b)=>a.localeCompare(b));
+   for(let i=0;i<clubs.length;i++)for(let j=i+1;j<clubs.length;j++){
+    const key=clubs[i]+"|"+clubs[j];if(!pairs.has(key))pairs.set(key,[]);pairs.get(key).push(player.name);
    }
   }
+  for(const [pair,names] of pairs){
+   if(names.length<2)continue;
+   const [a,b]=pair.split("|");
+   out.push({q:"Nomina un calciatore che ha giocato sia per "+a+" sia per "+b+".",level:"hard",a:names.map((n,i)=>[n,points(n,i)])});
+  }
   return out;
+ }
+ function enrich(q){
+  const c=careerData();if(!c)return q;
+  const match=q.q.match(/^Nomina un calciatore che ha giocato (?:nel|nella|nello|in) (.+)\.$/i);
+  if(!match)return q;
+  const club=c.findClub(match[1]);if(!club)return q;
+  const a=[...q.a],seen=new Set(a.map(([n])=>c.norm(n)));
+  club.players.forEach((n,i)=>{if(!seen.has(c.norm(n))){a.push([n,Math.min(5,1+Math.floor(i/2))]);seen.add(c.norm(n))}});
+  return {...q,a};
  }
  function selectQuestions(original,settings,random=Math.random){
   const s=normalize(settings);
   const related={serieA:/Serie A|campionato italiano|Juventus|Milan|Inter|Roma|Napoli/i,liga:/Real Madrid|Barcellona|Liga spagnola/i,premier:/Premier League|Chelsea|Liverpool|Arsenal/i,bundes:/Bundesliga|Bayern Monaco/i,ligue1:/Ligue 1|Paris Saint-Germain|Marsiglia/i,scotland:/Rangers|Celtic|scozzese/i};
-  const source=s.theme==="all"?[...original,...bank()]:[...original.filter(q=>related[s.theme]?.test(q.q)),...bank(s.theme)];
+  const source=s.theme==="all"?[...original.map(enrich),...bank()]:[...original.filter(q=>related[s.theme]?.test(q.q)).map(enrich),...bank(s.theme)];
   const unique=[...new Map(source.map(q=>[q.q,q])).values()];
   const preferred=shuffle(unique.filter(q=>q.level===s.level),random);
   return [...preferred,...shuffle(unique.filter(q=>q.level!==s.level),random)].slice(0,s.rounds);
  }
- return {themes,levels,rounds,normalize,bank,selectQuestions};
+ return {themes,levels,rounds,normalize,bank,selectQuestions,enrich};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=FootQuizSettings;
 
