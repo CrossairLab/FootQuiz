@@ -397,5 +397,488 @@
     "id": "lens",
     "country": "france",
     "name": "Lens"
+  },
+  {
+    "image": "/badges/torino.svg",
+    "level": "normal",
+    "id": "torino",
+    "country": "italy",
+    "name": "Torino"
+  },
+  {
+    "image": "/badges/parma.svg",
+    "level": "normal",
+    "id": "parma",
+    "country": "italy",
+    "name": "Parma"
+  },
+  {
+    "image": "/badges/pisa.svg",
+    "level": "hard",
+    "id": "pisa",
+    "country": "italy",
+    "name": "Pisa"
+  },
+  {
+    "image": "/badges/sassuolo.svg",
+    "level": "normal",
+    "id": "sassuolo",
+    "country": "italy",
+    "name": "Sassuolo"
+  },
+  {
+    "image": "/badges/verona.svg",
+    "level": "normal",
+    "id": "verona",
+    "country": "italy",
+    "name": "Hellas Verona"
+  },
+  {
+    "image": "/badges/venezia.svg",
+    "level": "hard",
+    "id": "venezia",
+    "country": "italy",
+    "name": "Venezia"
+  },
+  {
+    "image": "/badges/palermo.svg",
+    "level": "normal",
+    "id": "palermo",
+    "country": "italy",
+    "name": "Palermo"
+  },
+  {
+    "image": "/badges/bari.svg",
+    "level": "hard",
+    "id": "bari",
+    "country": "italy",
+    "name": "Bari"
+  },
+  {
+    "image": "/badges/empoli.svg",
+    "level": "hard",
+    "id": "empoli",
+    "country": "italy",
+    "name": "Empoli"
+  },
+  {
+    "image": "/badges/monza.svg",
+    "level": "hard",
+    "id": "monza",
+    "country": "italy",
+    "name": "Monza"
+  },
+  {
+    "image": "/badges/salernitana.svg",
+    "level": "hard",
+    "id": "salernitana",
+    "country": "italy",
+    "name": "Salernitana"
+  },
+  {
+    "image": "/badges/cremonese.svg",
+    "level": "hard",
+    "id": "cremonese",
+    "country": "italy",
+    "name": "Cremonese"
+  },
+  {
+    "image": "/badges/palace.svg",
+    "level": "normal",
+    "id": "palace",
+    "country": "england",
+    "name": "Crystal Palace"
+  },
+  {
+    "image": "/badges/forest.svg",
+    "level": "normal",
+    "id": "forest",
+    "country": "england",
+    "name": "Nottingham Forest"
+  },
+  {
+    "image": "/badges/west-ham.svg",
+    "level": "normal",
+    "id": "west-ham",
+    "country": "england",
+    "name": "West Ham"
+  },
+  {
+    "image": "/badges/leeds.svg",
+    "level": "normal",
+    "id": "leeds",
+    "country": "england",
+    "name": "Leeds United"
+  },
+  {
+    "image": "/badges/leicester.svg",
+    "level": "normal",
+    "id": "leicester",
+    "country": "england",
+    "name": "Leicester City"
+  },
+  {
+    "image": "/badges/bournemouth.svg",
+    "level": "hard",
+    "id": "bournemouth",
+    "country": "england",
+    "name": "Bournemouth"
+  },
+  {
+    "image": "/badges/burnley.svg",
+    "level": "hard",
+    "id": "burnley",
+    "country": "england",
+    "name": "Burnley"
+  },
+  {
+    "image": "/badges/ipswich.svg",
+    "level": "hard",
+    "id": "ipswich",
+    "country": "england",
+    "name": "Ipswich Town"
+  },
+  {
+    "image": "/badges/norwich.svg",
+    "level": "hard",
+    "id": "norwich",
+    "country": "england",
+    "name": "Norwich City"
+  },
+  {
+    "image": "/badges/southampton.svg",
+    "level": "hard",
+    "id": "southampton",
+    "country": "england",
+    "name": "Southampton"
+  },
+  {
+    "image": "/badges/sunderland.svg",
+    "level": "hard",
+    "id": "sunderland",
+    "country": "england",
+    "name": "Sunderland"
+  },
+  {
+    "image": "/badges/watford.svg",
+    "level": "hard",
+    "id": "watford",
+    "country": "england",
+    "name": "Watford"
+  },
+  {
+    "image": "/badges/athletic-bilbao.svg",
+    "level": "normal",
+    "id": "athletic-bilbao",
+    "country": "spain",
+    "name": "Athletic Bilbao"
+  },
+  {
+    "image": "/badges/espanyol.svg",
+    "level": "normal",
+    "id": "espanyol",
+    "country": "spain",
+    "name": "Espanyol"
+  },
+  {
+    "image": "/badges/mallorca.svg",
+    "level": "hard",
+    "id": "mallorca",
+    "country": "spain",
+    "name": "Mallorca"
+  },
+  {
+    "image": "/badges/rayo.svg",
+    "level": "hard",
+    "id": "rayo",
+    "country": "spain",
+    "name": "Rayo Vallecano"
+  },
+  {
+    "image": "/badges/alaves.svg",
+    "level": "hard",
+    "id": "alaves",
+    "country": "spain",
+    "name": "Alavés"
+  },
+  {
+    "image": "/badges/levante.svg",
+    "level": "hard",
+    "id": "levante",
+    "country": "spain",
+    "name": "Levante"
+  },
+  {
+    "image": "/badges/valladolid.svg",
+    "level": "hard",
+    "id": "valladolid",
+    "country": "spain",
+    "name": "Valladolid"
+  },
+  {
+    "image": "/badges/werder.svg",
+    "level": "normal",
+    "id": "werder",
+    "country": "germany",
+    "name": "Werder Brema"
+  },
+  {
+    "image": "/badges/union-berlin.svg",
+    "level": "normal",
+    "id": "union-berlin",
+    "country": "germany",
+    "name": "Union Berlino"
+  },
+  {
+    "image": "/badges/schalke.svg",
+    "level": "normal",
+    "id": "schalke",
+    "country": "germany",
+    "name": "Schalke 04"
+  },
+  {
+    "image": "/badges/hamburg.svg",
+    "level": "hard",
+    "id": "hamburg",
+    "country": "germany",
+    "name": "Amburgo"
+  },
+  {
+    "image": "/badges/hoffenheim.svg",
+    "level": "hard",
+    "id": "hoffenheim",
+    "country": "germany",
+    "name": "Hoffenheim"
+  },
+  {
+    "image": "/badges/augsburg.svg",
+    "level": "hard",
+    "id": "augsburg",
+    "country": "germany",
+    "name": "Augusta"
+  },
+  {
+    "image": "/badges/heidenheim.svg",
+    "level": "hard",
+    "id": "heidenheim",
+    "country": "germany",
+    "name": "Heidenheim"
+  },
+  {
+    "image": "/badges/montpellier.svg",
+    "level": "hard",
+    "id": "montpellier",
+    "country": "france",
+    "name": "Montpellier"
+  },
+  {
+    "image": "/badges/strasbourg.svg",
+    "level": "normal",
+    "id": "strasbourg",
+    "country": "france",
+    "name": "Strasburgo"
+  },
+  {
+    "image": "/badges/nantes.svg",
+    "level": "hard",
+    "id": "nantes",
+    "country": "france",
+    "name": "Nantes"
+  },
+  {
+    "image": "/badges/toulouse.svg",
+    "level": "hard",
+    "id": "toulouse",
+    "country": "france",
+    "name": "Tolosa"
+  },
+  {
+    "image": "/badges/brest.svg",
+    "level": "hard",
+    "id": "brest",
+    "country": "france",
+    "name": "Brest"
+  },
+  {
+    "image": "/badges/benfica.svg",
+    "level": "easy",
+    "id": "benfica",
+    "country": "portugal",
+    "name": "Benfica"
+  },
+  {
+    "image": "/badges/porto.svg",
+    "level": "easy",
+    "id": "porto",
+    "country": "portugal",
+    "name": "Porto"
+  },
+  {
+    "image": "/badges/sporting.svg",
+    "level": "normal",
+    "id": "sporting",
+    "country": "portugal",
+    "name": "Sporting CP"
+  },
+  {
+    "image": "/badges/braga.svg",
+    "level": "hard",
+    "id": "braga",
+    "country": "portugal",
+    "name": "Braga"
+  },
+  {
+    "image": "/badges/ajax.svg",
+    "level": "easy",
+    "id": "ajax",
+    "country": "netherlands",
+    "name": "Ajax"
+  },
+  {
+    "image": "/badges/feyenoord.svg",
+    "level": "normal",
+    "id": "feyenoord",
+    "country": "netherlands",
+    "name": "Feyenoord"
+  },
+  {
+    "image": "/badges/psv.svg",
+    "level": "normal",
+    "id": "psv",
+    "country": "netherlands",
+    "name": "PSV Eindhoven"
+  },
+  {
+    "image": "/badges/az.svg",
+    "level": "hard",
+    "id": "az",
+    "country": "netherlands",
+    "name": "AZ Alkmaar"
+  },
+  {
+    "image": "/badges/flamengo.svg",
+    "level": "normal",
+    "id": "flamengo",
+    "country": "brazil",
+    "name": "Flamengo"
+  },
+  {
+    "image": "/badges/palmeiras.svg",
+    "level": "normal",
+    "id": "palmeiras",
+    "country": "brazil",
+    "name": "Palmeiras"
+  },
+  {
+    "image": "/badges/boca.svg",
+    "level": "easy",
+    "id": "boca",
+    "country": "argentina",
+    "name": "Boca Juniors"
+  },
+  {
+    "image": "/badges/river.svg",
+    "level": "easy",
+    "id": "river",
+    "country": "argentina",
+    "name": "River Plate"
+  },
+  {
+    "image": "/badges/rangers.svg",
+    "level": "easy",
+    "id": "rangers",
+    "country": "scotland",
+    "name": "Rangers"
+  },
+  {
+    "image": "/badges/celtic.svg",
+    "level": "easy",
+    "id": "celtic",
+    "country": "scotland",
+    "name": "Celtic"
+  },
+  {
+    "image": "/badges/aberdeen.svg",
+    "level": "normal",
+    "id": "aberdeen",
+    "country": "scotland",
+    "name": "Aberdeen"
+  },
+  {
+    "image": "/badges/hearts.svg",
+    "level": "normal",
+    "id": "hearts",
+    "country": "scotland",
+    "name": "Hearts"
+  },
+  {
+    "image": "/badges/hibernian.svg",
+    "level": "normal",
+    "id": "hibernian",
+    "country": "scotland",
+    "name": "Hibernian"
+  },
+  {
+    "image": "/badges/dundee.svg",
+    "level": "hard",
+    "id": "dundee",
+    "country": "scotland",
+    "name": "Dundee"
+  },
+  {
+    "image": "/badges/dundee-united.svg",
+    "level": "normal",
+    "id": "dundee-united",
+    "country": "scotland",
+    "name": "Dundee United"
+  },
+  {
+    "image": "/badges/kilmarnock.svg",
+    "level": "hard",
+    "id": "kilmarnock",
+    "country": "scotland",
+    "name": "Kilmarnock"
+  },
+  {
+    "image": "/badges/motherwell.svg",
+    "level": "hard",
+    "id": "motherwell",
+    "country": "scotland",
+    "name": "Motherwell"
+  },
+  {
+    "image": "/badges/st-mirren.svg",
+    "level": "hard",
+    "id": "st-mirren",
+    "country": "scotland",
+    "name": "St Mirren"
+  },
+  {
+    "image": "/badges/st-johnstone.svg",
+    "level": "hard",
+    "id": "st-johnstone",
+    "country": "scotland",
+    "name": "St Johnstone"
+  },
+  {
+    "image": "/badges/ross-county.svg",
+    "level": "hard",
+    "id": "ross-county",
+    "country": "scotland",
+    "name": "Ross County"
+  },
+  {
+    "image": "/badges/partick-thistle.svg",
+    "level": "hard",
+    "id": "partick-thistle",
+    "country": "scotland",
+    "name": "Partick Thistle"
+  },
+  {
+    "image": "/badges/falkirk.svg",
+    "level": "hard",
+    "id": "falkirk",
+    "country": "scotland",
+    "name": "Falkirk"
   }
 ]

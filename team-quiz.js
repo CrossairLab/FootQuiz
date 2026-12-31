@@ -779,12 +779,30 @@ FootTeams.push(...[
     "country": "argentina",
     "name": "River Plate"
   }
+,
+{"image":"badges/rangers.svg","level":"easy","id":"rangers","country":"scotland","name":"Rangers"},
+{"image":"badges/celtic.svg","level":"easy","id":"celtic","country":"scotland","name":"Celtic"},
+{"image":"badges/aberdeen.svg","level":"normal","id":"aberdeen","country":"scotland","name":"Aberdeen"},
+{"image":"badges/hearts.svg","level":"normal","id":"hearts","country":"scotland","name":"Hearts"},
+{"image":"badges/hibernian.svg","level":"normal","id":"hibernian","country":"scotland","name":"Hibernian"},
+{"image":"badges/dundee.svg","level":"hard","id":"dundee","country":"scotland","name":"Dundee"},
+{"image":"badges/dundee-united.svg","level":"normal","id":"dundee-united","country":"scotland","name":"Dundee United"},
+{"image":"badges/kilmarnock.svg","level":"hard","id":"kilmarnock","country":"scotland","name":"Kilmarnock"},
+{"image":"badges/motherwell.svg","level":"hard","id":"motherwell","country":"scotland","name":"Motherwell"},
+{"image":"badges/st-mirren.svg","level":"hard","id":"st-mirren","country":"scotland","name":"St Mirren"},
+{"image":"badges/st-johnstone.svg","level":"hard","id":"st-johnstone","country":"scotland","name":"St Johnstone"},
+{"image":"badges/ross-county.svg","level":"hard","id":"ross-county","country":"scotland","name":"Ross County"},
+{"image":"badges/partick-thistle.svg","level":"hard","id":"partick-thistle","country":"scotland","name":"Partick Thistle"},
+{"image":"badges/falkirk.svg","level":"hard","id":"falkirk","country":"scotland","name":"Falkirk"}
 ]);
 
-function teamRounds(level,count=10,random=Math.random){
+function teamRounds(level,count=10,random=Math.random,theme="all"){
   const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-  return shuffle(FootTeams.filter(t=>t.level===level)).slice(0,count).map(t=>{
-    let others=FootTeams.filter(x=>x.id!==t.id);
+  const countries={serieA:"italy",liga:"spain",premier:"england",bundes:"germany",ligue1:"france",scotland:"scotland"};
+  const pool=FootTeams.filter(t=>theme==="all"||!countries[theme]||t.country===countries[theme]);
+  const chosen=[...shuffle(pool.filter(t=>t.level===level)),...shuffle(pool.filter(t=>t.level!==level))].slice(0,count);
+  return chosen.map(t=>{
+    let others=pool.filter(x=>x.id!==t.id);
     let preferred=shuffle(others.filter(x=>x.country===t.country&&x.level===level));
     let nearby=shuffle(others.filter(x=>x.country===t.country&&x.level!==level));
     let rest=shuffle(others.filter(x=>x.country!==t.country&&x.level===level));

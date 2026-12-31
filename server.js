@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const questions = require("./questions.js");
+const settings=require("./quiz-settings.js");
 const catalog = require("./catalog.js");
 const football = require("./football.js");
 const accounts = require("./accounts.js");
@@ -25,14 +26,14 @@ function state(r,token){
   advance(r);
   if(r.phase==="end"&&!r.recorded){community.record(r);r.recorded=true}
   const p=r.players.find(p=>p.token===token);
-  return {matchId:r.matchId,code:r.code,phase:r.phase,round:r.round,totalRounds:r.questions.length,deadline:r.deadline,now:Date.now(),you:p.id,
+  return {matchId:r.matchId,code:r.code,settings:r.settings,phase:r.phase,round:r.round,totalRounds:r.questions.length,deadline:r.deadline,now:Date.now(),you:p.id,
     players:r.players.map(x=>({id:x.id,name:x.name,title:x.title,icon:x.icon,photo:x.photo,score:x.score,points:x.points||0,answer:r.phase==="reveal"||r.phase==="end"?x.last:null})),
     question:r.phase==="play"?(r.kind==="badge"?{type:"badge",q:r.questions[r.round].q,image:r.questions[r.round].image,options:r.questions[r.round].options}:r.questions[r.round]):null,badgeAnswer:r.kind==="badge"&&r.phase==="reveal"?r.questions[r.round].a[0][0]:null,answered:p.answer!==null};
 }
 function respond(res,status,data){res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});res.end(JSON.stringify(data))}
 function add(r,name,title,icon,photo,accountId){const token=crypto.randomBytes(18).toString("hex");r.players.push({token,id:r.players.length,name,accountId,title:String(title||"Esordiente").slice(0,40),icon:String(icon||"⚽").slice(0,8),photo:typeof photo==="string"&&photo.startsWith("data:image/jpeg;base64,")&&photo.length<100000?photo:"",score:0,answer:null,last:null});return token}
 function start(r){if(r.players.length===r.capacity){r.phase="play";r.deadline=Date.now()+duration}}
-const files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/app.js":"app.js","/profile.js":"profile.js","/questions.js":"questions.js","/catalog.js":"catalog.js","/team-quiz.js":"team-quiz.js","/predictions.js":"predictions.js","/account.js":"account.js","/logo.png":"logo.png","/home-ui.js":"home-ui.js","/stadium.svg":"stadium.svg","/community-ui.js":"community-ui.js"};
+const files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/app.js":"app.js","/quiz-settings.js":"quiz-settings.js","/quiz-ui.js":"quiz-ui.js","/profile.js":"profile.js","/questions.js":"questions.js","/catalog.js":"catalog.js","/team-quiz.js":"team-quiz.js","/predictions.js":"predictions.js","/account.js":"account.js","/logo.png":"logo.png","/home-ui.js":"home-ui.js","/stadium.svg":"stadium.svg","/community-ui.js":"community-ui.js"};
 const types={".webmanifest":"application/manifest+json",".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".png":"image/png",".svg":"image/svg+xml"};
 http.createServer(async(req,res)=>{
   const url=new URL(req.url,"http://localhost");
@@ -63,22 +64,24 @@ http.createServer(async(req,res)=>{
       const name=String(data.name||"").trim().slice(0,24);
       if(!name){respond(res,400,{error:"Inserisci il tuo nome."});return}
       let r;
+      const config=settings.normalize({...data,rounds:data.rounds??(data.kind==="badge"?badgeCount:triviaCount)});
+      const makeQuestions=kind=>kind==="badge"?teamRounds(config.level,config.rounds,Math.random,config.theme):settings.selectQuestions(questions,config);
       const identity=accounts.identity(req),rating=community.rankingRating(identity?.id);
       if(data.action==="matchmake"){
         const kind=data.kind==="badge"?"badge":"trivia",level=["easy","normal","hard"].includes(data.level)?data.level:"normal";
-        r=[...rooms.values()].find(x=>x.matchmaking&&x.phase==="wait"&&x.kind===kind&&(kind!=="badge"||x.level===level)&&x.players.length===1&&
+        r=[...rooms.values()].find(x=>x.matchmaking&&x.phase==="wait"&&x.kind===kind&&x.settings?.level===config.level&&x.settings?.theme===config.theme&&x.settings?.rounds===config.rounds&&x.players.length===1&&
           x.players[0].name.toLowerCase()!==name.toLowerCase()&&(!identity||x.players[0].accountId!==identity.id)&&
           (Math.abs(x.rating-rating)<=250||Date.now()-x.created>30000));
         if(!r){
           let code;do{code=crypto.randomBytes(3).toString("hex").toUpperCase()}while(rooms.has(code));
           r={matchId:crypto.randomUUID(),code,kind,capacity:2,players:[],phase:"wait",round:0,deadline:0,
-            questions:kind==="badge"?teamRounds(level,badgeCount):shuffle(questions).slice(0,triviaCount),
+            questions:makeQuestions(kind),settings:config,
             created:Date.now(),matchmaking:true,rating,level};rooms.set(code,r);
         }
       }else if(data.action==="create"){
         let code;do{code=crypto.randomBytes(3).toString("hex").toUpperCase()}while(rooms.has(code));
         const kind=data.kind==="badge"?"badge":"trivia",level=["easy","normal","hard"].includes(data.level)?data.level:"normal";
-        r={matchId:crypto.randomUUID(),code,kind,capacity:kind==="badge"?2:data.capacity===3?3:2,players:[],phase:"wait",round:0,deadline:0,questions:kind==="badge"?teamRounds(level,badgeCount):shuffle(questions).slice(0,triviaCount),created:Date.now()};rooms.set(code,r);
+        r={matchId:crypto.randomUUID(),code,kind,capacity:kind==="badge"?2:data.capacity===3?3:2,players:[],phase:"wait",round:0,deadline:0,questions:makeQuestions(kind),settings:config,created:Date.now()};rooms.set(code,r);
       }else{
         r=rooms.get(String(data.code||"").toUpperCase());
         if(!r||r.phase!=="wait"||r.players.length>=r.capacity||r.capacity!==(data.capacity===3?3:2)||r.kind!==(data.kind==="badge"?"badge":"trivia")){respond(res,400,{error:"Stanza inesistente o già iniziata."});return}

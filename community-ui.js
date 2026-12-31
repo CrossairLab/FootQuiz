@@ -4,9 +4,9 @@ const eventThemes={
   champions:{name:"Notte di Champions",pattern:/Champions League|Coppa dei Campioni/i},
   world:{name:"Storie dei Mondiali",pattern:/Mondial/i}
 };
-function eventQuestions(level){
+function eventQuestions(level,count=5){
   const pool=questions.filter(q=>eventThemes[communityEvent].pattern.test(q.q));
-  return [...shuffle(pool.filter(q=>q.level===level)),...shuffle(pool.filter(q=>q.level!==level))].slice(0,5);
+  return [...shuffle(pool.filter(q=>q.level===level)),...shuffle(pool.filter(q=>q.level!==level))].slice(0,count);
 }
 (()=>{
   const $=id=>document.getElementById(id),dialog=$("communityDialog"),content=$("communityContent");
@@ -57,7 +57,7 @@ function eventQuestions(level){
   ranks=async function(scope="global"){currentScope=scope;return originalRanks(scope)};
   $("communityRank").onclick=()=>ranks();
   $("communityMatch").onclick=()=>{
-    document.querySelector('[data-mode="duel"]').click();enterRoom("matchmake");
+    document.querySelector('[data-mode="duel"]').click();
   };
   const lobbyActions=document.querySelector(".lobby-actions");
   const matchButton=button("Trova avversario",()=>enterRoom("matchmake"));lobbyActions.append(matchButton);

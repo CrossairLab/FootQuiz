@@ -3,7 +3,7 @@ const normalize=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"
 function distance(a,b){let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next}return row[b.length]}
 const aliases={
   "Lionel Messi":["Messi","Leo Messi"],"Cristiano Ronaldo":["CR7","C Ronaldo","Cristiano"],"Ronaldo Nazário":["Ronaldo","R9","Ronaldo il Fenomeno"],
-  "Como":["Como 1907","Como Calcio","Il Como"],"Juventus":["Juve"],"Inter":["Inter Milan","Internazionale"],"Milan":["AC Milan"],"Barcellona":["Barcelona","Barca"],"Bayern Monaco":["Bayern Munich","Bayern"],
+  "Gonzalo Higuaín":["Higuain","Higuaín","Gonzalo Higuain"],"Rangers":["Glasgow Rangers","Rangers FC"],"Como":["Como 1907","Como Calcio","Il Como"],"Juventus":["Juve"],"Inter":["Inter Milan","Internazionale"],"Milan":["AC Milan"],"Barcellona":["Barcelona","Barca"],"Bayern Monaco":["Bayern Munich","Bayern"],
   "Germania":["Germania Ovest"],"Paesi Bassi":["Olanda"],"Siviglia":["Sevilla"],"Stella Rossa Belgrado":["Stella Rossa","Red Star"],
   "Kylian Mbappé":["Mbappe"],"Gianluigi Buffon":["Gigi Buffon","Buffon"],"Paolo Maldini":["Maldini"],"Pelé":["Pele"],"Diego Maradona":["Maradona"],
   "Lothar Matthäus":["Matthaus"],"Luka Modric":["Modric"],"Alessandro Del Piero":["Del Piero"],"Roberto Baggio":["Baggio"],
@@ -28,7 +28,7 @@ function reset(){generation++;clearTimers();session=null;local=null;phase="";key
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{
   mode=b.dataset.mode;
   if(mode==="ai"||mode==="ai3"||mode==="teamAI")openDifficulty();
-  else{ $("nickname").value=lobbyName(); $("lobbyTitle").textContent=mode==="teamOnline"?"Indovina la squadra online":mode==="duel"?"Duello 1 vs 1":"Triangolare 1 vs 1 vs 1";$("teamLobbyLevel").hidden=mode!=="teamOnline";$("lobbyForm").hidden=false;$("waiting").hidden=true;$("error").textContent=location.protocol==="file:"?"Per le stanze online avvia il server con npm start.":"";screen("lobby") }
+  else{ $("nickname").value=lobbyName(); $("lobbyTitle").textContent=mode==="teamOnline"?"Indovina la squadra online":mode==="duel"?"Duello 1 vs 1":"Triangolare 1 vs 1 vs 1";configureQuizUI(mode,"room");$("lobbyForm").hidden=false;$("waiting").hidden=true;$("error").textContent=location.protocol==="file:"?"Per le stanze online avvia il server con npm start.":"";screen("lobby") }
 });
 function lobbyName(){
   if(FootProfile.name!=="Giocatore")return FootProfile.name;
@@ -41,7 +41,7 @@ try{let saved=localStorage.getItem("footquiz.difficulty");if(["easy","normal","h
 function highlightDifficulty(){
   document.querySelectorAll("[data-level]").forEach(b=>{b.classList.toggle("chosen",b.dataset.level===difficulty);b.setAttribute("aria-pressed",String(b.dataset.level===difficulty))});
 }
-function openDifficulty(){highlightDifficulty();$("difficultyDialog").showModal()}
+function openDifficulty(){configureQuizUI(mode,"local");highlightDifficulty();$("difficultyDialog").showModal()}
 document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{difficulty=b.dataset.level;try{localStorage.setItem("footquiz.difficulty",difficulty)}catch{}highlightDifficulty()});
 $("closeDifficulty").onclick=()=>$("difficultyDialog").close();
 $("playDifficulty").onclick=()=>{$("difficultyDialog").close();startLocal()};
@@ -66,7 +66,7 @@ function scoreBoard(players){
   });
 }function openQuestion(q,round,players,end){
   current=q;selected=null;choices=[];active=-1;phase="play";deadline=end;
-  document.querySelector(".timerline span").textContent="◷ Tempo rimasto";$("round").textContent="Round "+(round+1)+" / "+(local?.qs.length||(mode==="teamOnline"?10:5));$("prompt").textContent=q.q;
+  document.querySelector(".timerline span").textContent="◷ Tempo rimasto";$("round").textContent="Round "+(round+1)+" / "+(local?.qs.length||onlineTotal);$("prompt").textContent=q.q;
   $("entry").hidden=false;$("answer").value="";$("answer").disabled=false;$("confirm").disabled=true;$("skip").disabled=false;$("suggest").hidden=true;
   renderBadge(q);$("results").hidden=true;$("next").hidden=true;$("clock").textContent="20";scoreBoard(players);screen("game");
 }
@@ -85,7 +85,7 @@ function tickClock(){
   $("clock").style.color=ms<=5000?"#ff806d":"";
 }
 function startLocal(){
-  offset=0;let dailyId=new Date().toISOString().slice(0,10);matchId="solo-"+(globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random());local={dailyId,qs:mode==="event"?eventQuestions(difficulty):mode==="daily"?dailyTeamRounds(dailyId):mode==="teamAI"?teamRounds(difficulty):shuffle(questions.filter(q=>q.level===difficulty)).slice(0,5),round:0,players:[{name:"Tu",score:0,title:FootProfile.title,icon:FootProfile.icon,photo:FootProfile.photo},...Array.from({length:mode==="daily"?0:mode==="ai3"?2:1},(_,i)=>({name:"IA "+(i+1),score:0}))],answer:null};
+  offset=0;let dailyId=new Date().toISOString().slice(0,10);matchId="solo-"+(globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random());const config=getQuizSettings("local",difficulty,mode);local={dailyId,qs:mode==="event"?eventQuestions(difficulty,config.rounds):mode==="daily"?dailyTeamRounds(dailyId):mode==="teamAI"?teamRounds(config.level,config.rounds,Math.random,config.theme):FootQuizSettings.selectQuestions(questions,config),round:0,players:[{name:"Tu",score:0,title:FootProfile.title,icon:FootProfile.icon,photo:FootProfile.photo},...Array.from({length:mode==="daily"?0:mode==="ai3"?2:1},(_,i)=>({name:"IA "+(i+1),score:0}))],answer:null};
   key="";localRound();
 }
 function localRound(){clearInterval(timer);local.answer=null;openQuestion(local.qs[local.round],local.round,local.players,Date.now()+20000);tickClock();timer=setInterval(()=>{tickClock();if(phase==="play"&&Date.now()>=deadline)finishLocal()},100)}
@@ -144,13 +144,13 @@ async function api(data){
   let res=await fetch("/api/room",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
   let result=await res.json();if(!res.ok)throw Error(result.error||"Errore di connessione.");return result;
 }
-let onlineRound=0;
+let onlineRound=0,onlineTotal=5;
 async function enterRoom(action){
   if(busy)return;let name=$("nickname").value.trim();if(!name){$("error").textContent="Inserisci il tuo nome.";return}
   if(action==="matchmake"&&name==="Giocatore")name+=" "+Math.random().toString(36).slice(2,6);
   busy=true;$("error").textContent="";let gen=generation;
   try{
-    let data=await api({action,name,title:FootProfile.title,icon:FootProfile.icon,photo:FootProfile.photo,capacity:mode==="trio"?3:2,kind:mode==="teamOnline"?"badge":"trivia",level:$("teamLevel").value,code:$("roomCode").value.trim().toUpperCase()});
+    let data=await api({action,name,title:FootProfile.title,icon:FootProfile.icon,photo:FootProfile.photo,capacity:mode==="trio"?3:2,kind:mode==="teamOnline"?"badge":"trivia",...getQuizSettings("room",difficulty,mode),code:$("roomCode").value.trim().toUpperCase()});
     if(gen!==generation)return;
     session={code:data.state.code,token:data.token};apply(data.state);
     poll=setInterval(async()=>{if(busy)return;busy=true;try{let d=await api({action:"state",...session});if(gen===generation)apply(d.state)}catch(e){if(gen===generation){$("error").textContent=e.message}}finally{busy=false}},700);
@@ -159,7 +159,7 @@ async function enterRoom(action){
 }
 $("create").onclick=()=>enterRoom("create");$("join").onclick=()=>enterRoom("join");
 function apply(s){
-  if(!s)return;matchId=s.matchId;offset=s.now-Date.now();onlineRound=s.round;let k=s.phase+":"+s.round;
+  if(!s)return;matchId=s.matchId;onlineTotal=s.totalRounds||5;offset=s.now-Date.now();onlineRound=s.round;let k=s.phase+":"+s.round;
   if(s.phase==="wait"){$("lobbyForm").hidden=true;$("waiting").hidden=false;$("codeDisplay").textContent=s.code;$("members").textContent=s.players.map(p=>p.name).join(" · ");return}
   let players=s.players.map(p=>({name:p.id===s.you?p.name+" (tu)":p.name,score:p.score,answer:p.answer,points:p.points,title:p.title,icon:p.icon,photo:p.photo}));
   if(k!==key){
