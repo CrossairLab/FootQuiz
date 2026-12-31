@@ -1,0 +1,21 @@
+const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
+const elements=new Map(),storage=new Map();
+const element=id=>{if(!elements.has(id))elements.set(id,{textContent:"",hidden:true,replaceChildren(){},append(){}});return elements.get(id)};
+const ctx=vm.createContext({document:{getElementById:element,body:{dataset:{}}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},setTimeout:()=>1,clearTimeout:()=>{}});
+vm.runInContext(fs.readFileSync("profile.js","utf8"),ctx);
+vm.runInContext('FootProfile.award("match-1");FootProfile.award("match-1")',ctx);
+let saved=JSON.parse(storage.get("footquiz.profile.v1"));
+assert.equal(saved.balance,100);assert.equal(saved.wins,1);
+for(let i=2;i<=100;i++)vm.runInContext('FootProfile.award("match-'+i+'")',ctx);
+saved=JSON.parse(storage.get("footquiz.profile.v1"));assert.equal(saved.earned,10000);
+assert.equal(element("headerTitle").textContent,"Campione del Mondo");
+const app=fs.readFileSync("app.js","utf8");
+vm.runInContext(app.slice(app.indexOf("const normalize="),app.indexOf("function shuffle(")),ctx);
+assert.equal(vm.runInContext('exact("Lionel Messi","Messi")',ctx),true);
+assert.equal(vm.runInContext('rank("Lionel Messi","Messii") < 4',ctx),true);
+assert.equal(vm.runInContext('exact("Juventus","Juve")',ctx),true);
+console.log("Ricompense, titolo e ricerca verificati.");
+
+vm.runInContext('FootProfile.dailyReward("2026-12-31");FootProfile.dailyReward("2026-12-31")',ctx);
+saved=JSON.parse(storage.get("footquiz.profile.v1"));
+assert.equal(saved.balance,10050);

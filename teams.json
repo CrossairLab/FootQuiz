@@ -1,0 +1,401 @@
+[
+  {
+    "image": "/badges/juventus.svg",
+    "level": "easy",
+    "id": "juventus",
+    "country": "italy",
+    "name": "Juventus"
+  },
+  {
+    "image": "/badges/inter.svg",
+    "level": "easy",
+    "id": "inter",
+    "country": "italy",
+    "name": "Inter"
+  },
+  {
+    "image": "/badges/milan.svg",
+    "level": "easy",
+    "id": "milan",
+    "country": "italy",
+    "name": "Milan"
+  },
+  {
+    "image": "/badges/napoli.svg",
+    "level": "easy",
+    "id": "napoli",
+    "country": "italy",
+    "name": "Napoli"
+  },
+  {
+    "image": "/badges/roma.svg",
+    "level": "easy",
+    "id": "roma",
+    "country": "italy",
+    "name": "Roma"
+  },
+  {
+    "image": "/badges/como.svg",
+    "level": "normal",
+    "id": "como",
+    "country": "italy",
+    "name": "Como"
+  },
+  {
+    "image": "/badges/lazio.svg",
+    "level": "normal",
+    "id": "lazio",
+    "country": "italy",
+    "name": "Lazio"
+  },
+  {
+    "image": "/badges/atalanta.svg",
+    "level": "normal",
+    "id": "atalanta",
+    "country": "italy",
+    "name": "Atalanta"
+  },
+  {
+    "image": "/badges/fiorentina.svg",
+    "level": "normal",
+    "id": "fiorentina",
+    "country": "italy",
+    "name": "Fiorentina"
+  },
+  {
+    "image": "/badges/bologna.svg",
+    "level": "normal",
+    "id": "bologna",
+    "country": "italy",
+    "name": "Bologna"
+  },
+  {
+    "image": "/badges/cagliari.svg",
+    "level": "hard",
+    "id": "cagliari",
+    "country": "italy",
+    "name": "Cagliari"
+  },
+  {
+    "image": "/badges/udinese.svg",
+    "level": "hard",
+    "id": "udinese",
+    "country": "italy",
+    "name": "Udinese"
+  },
+  {
+    "image": "/badges/genoa.svg",
+    "level": "hard",
+    "id": "genoa",
+    "country": "italy",
+    "name": "Genoa"
+  },
+  {
+    "image": "/badges/lecce.svg",
+    "level": "hard",
+    "id": "lecce",
+    "country": "italy",
+    "name": "Lecce"
+  },
+  {
+    "image": "/badges/sampdoria.svg",
+    "level": "hard",
+    "id": "sampdoria",
+    "country": "italy",
+    "name": "Sampdoria"
+  },
+  {
+    "image": "/badges/arsenal.svg",
+    "level": "easy",
+    "id": "arsenal",
+    "country": "england",
+    "name": "Arsenal"
+  },
+  {
+    "image": "/badges/liverpool.svg",
+    "level": "easy",
+    "id": "liverpool",
+    "country": "england",
+    "name": "Liverpool"
+  },
+  {
+    "image": "/badges/man-city.svg",
+    "level": "easy",
+    "id": "man-city",
+    "country": "england",
+    "name": "Manchester City"
+  },
+  {
+    "image": "/badges/man-united.svg",
+    "level": "easy",
+    "id": "man-united",
+    "country": "england",
+    "name": "Manchester United"
+  },
+  {
+    "image": "/badges/chelsea.svg",
+    "level": "easy",
+    "id": "chelsea",
+    "country": "england",
+    "name": "Chelsea"
+  },
+  {
+    "image": "/badges/tottenham.svg",
+    "level": "normal",
+    "id": "tottenham",
+    "country": "england",
+    "name": "Tottenham"
+  },
+  {
+    "image": "/badges/aston-villa.svg",
+    "level": "normal",
+    "id": "aston-villa",
+    "country": "england",
+    "name": "Aston Villa"
+  },
+  {
+    "image": "/badges/newcastle.svg",
+    "level": "normal",
+    "id": "newcastle",
+    "country": "england",
+    "name": "Newcastle United"
+  },
+  {
+    "image": "/badges/everton.svg",
+    "level": "hard",
+    "id": "everton",
+    "country": "england",
+    "name": "Everton"
+  },
+  {
+    "image": "/badges/brighton.svg",
+    "level": "hard",
+    "id": "brighton",
+    "country": "england",
+    "name": "Brighton"
+  },
+  {
+    "image": "/badges/brentford.svg",
+    "level": "hard",
+    "id": "brentford",
+    "country": "england",
+    "name": "Brentford"
+  },
+  {
+    "image": "/badges/fulham.svg",
+    "level": "hard",
+    "id": "fulham",
+    "country": "england",
+    "name": "Fulham"
+  },
+  {
+    "image": "/badges/real-madrid.svg",
+    "level": "easy",
+    "id": "real-madrid",
+    "country": "spain",
+    "name": "Real Madrid"
+  },
+  {
+    "image": "/badges/barcelona.svg",
+    "level": "easy",
+    "id": "barcelona",
+    "country": "spain",
+    "name": "Barcellona"
+  },
+  {
+    "image": "/badges/atletico.svg",
+    "level": "easy",
+    "id": "atletico",
+    "country": "spain",
+    "name": "Atlético Madrid"
+  },
+  {
+    "image": "/badges/sevilla.svg",
+    "level": "normal",
+    "id": "sevilla",
+    "country": "spain",
+    "name": "Siviglia"
+  },
+  {
+    "image": "/badges/betis.svg",
+    "level": "normal",
+    "id": "betis",
+    "country": "spain",
+    "name": "Betis"
+  },
+  {
+    "image": "/badges/sociedad.svg",
+    "level": "normal",
+    "id": "sociedad",
+    "country": "spain",
+    "name": "Real Sociedad"
+  },
+  {
+    "image": "/badges/valencia.svg",
+    "level": "normal",
+    "id": "valencia",
+    "country": "spain",
+    "name": "Valencia"
+  },
+  {
+    "image": "/badges/villarreal.svg",
+    "level": "hard",
+    "id": "villarreal",
+    "country": "spain",
+    "name": "Villarreal"
+  },
+  {
+    "image": "/badges/girona.svg",
+    "level": "hard",
+    "id": "girona",
+    "country": "spain",
+    "name": "Girona"
+  },
+  {
+    "image": "/badges/osasuna.svg",
+    "level": "hard",
+    "id": "osasuna",
+    "country": "spain",
+    "name": "Osasuna"
+  },
+  {
+    "image": "/badges/celta.svg",
+    "level": "hard",
+    "id": "celta",
+    "country": "spain",
+    "name": "Celta Vigo"
+  },
+  {
+    "image": "/badges/getafe.svg",
+    "level": "hard",
+    "id": "getafe",
+    "country": "spain",
+    "name": "Getafe"
+  },
+  {
+    "image": "/badges/bayern.svg",
+    "level": "easy",
+    "id": "bayern",
+    "country": "germany",
+    "name": "Bayern Monaco"
+  },
+  {
+    "image": "/badges/dortmund.svg",
+    "level": "easy",
+    "id": "dortmund",
+    "country": "germany",
+    "name": "Borussia Dortmund"
+  },
+  {
+    "image": "/badges/leverkusen.svg",
+    "level": "normal",
+    "id": "leverkusen",
+    "country": "germany",
+    "name": "Bayer Leverkusen"
+  },
+  {
+    "image": "/badges/leipzig.svg",
+    "level": "normal",
+    "id": "leipzig",
+    "country": "germany",
+    "name": "RB Lipsia"
+  },
+  {
+    "image": "/badges/frankfurt.svg",
+    "level": "normal",
+    "id": "frankfurt",
+    "country": "germany",
+    "name": "Eintracht Francoforte"
+  },
+  {
+    "image": "/badges/gladbach.svg",
+    "level": "normal",
+    "id": "gladbach",
+    "country": "germany",
+    "name": "Borussia Mönchengladbach"
+  },
+  {
+    "image": "/badges/stuttgart.svg",
+    "level": "hard",
+    "id": "stuttgart",
+    "country": "germany",
+    "name": "Stoccarda"
+  },
+  {
+    "image": "/badges/freiburg.svg",
+    "level": "hard",
+    "id": "freiburg",
+    "country": "germany",
+    "name": "Friburgo"
+  },
+  {
+    "image": "/badges/mainz.svg",
+    "level": "hard",
+    "id": "mainz",
+    "country": "germany",
+    "name": "Mainz"
+  },
+  {
+    "image": "/badges/wolfsburg.svg",
+    "level": "hard",
+    "id": "wolfsburg",
+    "country": "germany",
+    "name": "Wolfsburg"
+  },
+  {
+    "image": "/badges/psg.svg",
+    "level": "easy",
+    "id": "psg",
+    "country": "france",
+    "name": "Paris Saint-Germain"
+  },
+  {
+    "image": "/badges/marseille.svg",
+    "level": "normal",
+    "id": "marseille",
+    "country": "france",
+    "name": "Marsiglia"
+  },
+  {
+    "image": "/badges/lyon.svg",
+    "level": "normal",
+    "id": "lyon",
+    "country": "france",
+    "name": "Lione"
+  },
+  {
+    "image": "/badges/monaco.svg",
+    "level": "normal",
+    "id": "monaco",
+    "country": "france",
+    "name": "Monaco"
+  },
+  {
+    "image": "/badges/lille.svg",
+    "level": "hard",
+    "id": "lille",
+    "country": "france",
+    "name": "Lille"
+  },
+  {
+    "image": "/badges/nice.svg",
+    "level": "hard",
+    "id": "nice",
+    "country": "france",
+    "name": "Nizza"
+  },
+  {
+    "image": "/badges/rennes.svg",
+    "level": "hard",
+    "id": "rennes",
+    "country": "france",
+    "name": "Rennes"
+  },
+  {
+    "image": "/badges/lens.svg",
+    "level": "hard",
+    "id": "lens",
+    "country": "france",
+    "name": "Lens"
+  }
+]

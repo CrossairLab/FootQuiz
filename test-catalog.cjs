@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict");
+const catalog=require("./catalog.js"),qs=require("./questions.js");
+const ballon=qs.find(q=>q.q.includes("Pallone"));
+assert(catalog.options(ballon).includes("Neymar"));
+assert(!ballon.a.some(a=>a[0]==="Neymar"));
+assert(catalog.options(ballon).includes("Lionel Messi"));
+assert(catalog.same("Luka Modrić","Luka Modric"));
+assert(!catalog.same(null,"Lionel Messi"));
+for(const q of qs)for(const [name] of q.a)assert(catalog.options(q).some(n=>catalog.same(n,name)));
+console.log("Catalogo e risposte errate verificati.");

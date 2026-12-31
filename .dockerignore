@@ -1,0 +1,11 @@
+.git
+node_modules
+*.log
+data/*.sqlite*
+storage
+.env
+.env.*
+
+node_modules
+.build
+dist

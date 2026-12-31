@@ -1,0 +1,22 @@
+import {packager} from "@electron/packager";
+import fs from "node:fs/promises";
+import path from "node:path";
+import {spawnSync} from "node:child_process";
+const runtimeDir=path.join(process.cwd(),".build","runtime");
+const root=process.cwd(),stage=path.join(root,".build","desktop-app"),dist=path.join(root,"dist");
+const runtime=["desktop-main.cjs","server.js","accounts.js","community.js","community-store.js","football.js","espn.js","openfootball.js",
+  "index.html","style.css","app.js","profile.js","questions.js","catalog.js","team-quiz.js","predictions.js","account.js","home-ui.js","community-ui.js","logo.png","stadium.svg"];
+await fs.rm(stage,{recursive:true,force:true});await fs.mkdir(stage,{recursive:true});await fs.mkdir(dist,{recursive:true});
+for(const f of runtime)await fs.copyFile(path.join(root,f),path.join(stage,f));
+await fs.cp(path.join(root,"badges"),path.join(stage,"badges"),{recursive:true});
+await fs.mkdir(path.join(stage,"data"));
+for(const f of await fs.readdir(path.join(root,"data")))if(f.endsWith(".json"))await fs.copyFile(path.join(root,"data",f),path.join(stage,"data",f));
+await fs.writeFile(path.join(stage,"package.json"),JSON.stringify({name:"footquiz-desktop",version:"1.2.0",main:"desktop-main.cjs"}));
+const electron=JSON.parse(await fs.readFile(path.join(root,"node_modules","electron","package.json"),"utf8")).version;
+await fs.mkdir(runtimeDir,{recursive:true});
+await fs.copyFile(process.execPath,path.join(runtimeDir,"node.exe"));
+const outputs=await packager({dir:stage,out:dist,name:"FootQuiz",executableName:"FootQuiz",platform:"win32",arch:"x64",electronVersion:electron,overwrite:true,prune:false,asar:false,extraResource:[path.join(runtimeDir,"node.exe"),path.join(root,"licenses","NODE-LICENSE.txt")]});
+const folder=outputs[0],zip=path.join(dist,"FootQuiz-Windows-x64.zip");
+const result=spawnSync("tar.exe",["-a","-cf",zip,"-C",dist,path.basename(folder)],{stdio:"inherit"});
+if(result.status!==0)throw Error("Creazione ZIP non riuscita.");
+console.log("Pacchetto:",zip);
