@@ -91,7 +91,7 @@ function eventQuestions(level){
   }
   $("inviteRoom").onclick=shareLink;
   const params=new URLSearchParams(location.search),room=params.get("room"),type=params.get("mode");
-  if(room&&/^[A-F0-9]{6}$/i.test(room)&&["duel","trio","teamOnline"].includes(type)){
+  if(!window.FootWeb?.static&&room&&/^[A-F0-9]{6}$/i.test(room)&&["duel","trio","teamOnline"].includes(type)){
     document.querySelector('[data-mode="'+type+'"]').click();$("roomCode").value=room.toUpperCase();$("nickname").focus();
     history.replaceState(null,"",location.pathname);
   }
@@ -120,3 +120,4 @@ function eventQuestions(level){
     const url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
 })();
+

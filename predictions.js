@@ -9,6 +9,12 @@
   function save(){try{localStorage.setItem(storage,JSON.stringify(saved))}catch{}window.dispatchEvent(new Event("footquiz:predictions"))}
   function message(s){$("predictionStatus").textContent=s}
   async function api(path){
+    if(window.FootWeb?.static){
+      if(path==="feed")return FootWebFootball.feed();
+      if(path.startsWith("standings/"))return FootWebFootball.standings(path.slice(10));
+      if(path.startsWith("match/"))return FootWebFootball.detail(path.slice(6));
+      throw Error("Dati non disponibili.");
+    }
     if(location.protocol==="file:")throw Error("Avvia il server con npm start per accedere ai dati delle partite.");
     let r=await fetch("/api/football/"+path);let data=await r.json();if(!r.ok)throw Error(data.error||"Dati non disponibili.");return data;
   }
@@ -122,6 +128,7 @@
   setInterval(()=>{if(opened&&document.visibilityState==="visible")refresh()},30000);
   document.addEventListener("visibilitychange",()=>{if(opened&&document.visibilityState==="visible")refresh()});
 })();
+
 
 
 

@@ -164,3 +164,18 @@ npm run build:windows
 Il file viene creato in `dist/FootQuiz-Windows-x64.zip`. Il pacchetto contiene Electron e il runtime Node del computer di compilazione. Le licenze sono incluse nel pacchetto.
 
 Il workflow GitHub Actions crea una release per la versione indicata in package.json quando si aggiorna main. Per una nuova release incrementa la versione. Il sito web online richiede un servizio di hosting Node.js o Docker con disco persistente.
+
+## Sito installabile
+
+La pubblicazione su GitHub Pages genera una PWA in `site/` con `node build-web.mjs`.
+Apri il sito HTTPS e scegli **Installa app** dal sito o dal menu di Chrome/Edge.
+Su Safari iOS usa Condividi → Aggiungi alla schermata Home.
+
+La versione Pages conserva profilo e gettoni nel browser. Le modalità contro i bot e
+la sfida giornaliera funzionano anche offline dopo la prima visita. Duelli tra
+dispositivi, account sincronizzati, amici e classifiche globali richiedono il
+server Node.js descritto sopra. I risultati calcistici dipendono dalla disponibilità
+della fonte ESPN e dalla connessione.
+
+Per pubblicare, in Settings → Pages → Build and deployment seleziona GitHub Actions.
+Il workflow pubblica il sito a ogni aggiornamento di main.
