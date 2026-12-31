@@ -1,0 +1,61 @@
+const crypto=require("node:crypto"),game=require("./special-games.js"),{marketData}=require("./special-market.js");
+const rooms=new Map(),duration=30000,reveal=4000;
+const token=()=>crypto.randomBytes(16).toString("hex");
+function advance(r){
+ const now=Date.now();
+ if(r.phase==="play"&&(now>=r.deadline||r.players.every(p=>p.answer!==null))){
+  r.phase="reveal";r.deadline=now+reveal;
+  for(const p of r.players){p.result=game.grade(r.rounds[r.round],p.answer);p.score+=p.result.points}
+ }else if(r.phase==="reveal"&&now>=r.deadline){
+  if(r.round===r.rounds.length-1){r.phase="end";r.deadline=0}
+  else {r.round++;r.phase="play";r.deadline=now+duration;for(const p of r.players){p.answer=null;p.result=null}}
+ }
+}
+function view(r,p){
+ advance(r);
+ const current=r.rounds[r.round];
+ return {id:r.id,code:r.code,phase:r.phase,round:r.round,total:r.rounds.length,deadline:r.deadline,now:Date.now(),you:p.id,mode:r.mode,dataMode:r.dataMode,
+  question:r.phase==="play"?game.publicRound(current):null,
+  solution:r.phase==="reveal"||r.phase==="end"?{round:current,results:r.players.map(x=>x.result)}:null,
+  players:r.players.map(x=>({name:x.name,score:x.score})),answered:p.answer!==null};
+}
+function valid(q,a){
+ if(q.kind==="market")return a==="higher"||a==="lower";
+ return Array.isArray(a)&&(a.length===0||a.length===q.missing.length&&a.every(n=>q.options.includes(n))&&new Set(a).size===a.length);
+}
+async function handle(req,res){
+ const send=(status,obj)=>{res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});res.end(JSON.stringify(obj))};
+ try{
+  if(req.method!=="POST"){send(405,{error:"Metodo non valido"});return}
+  let body="";for await(const chunk of req){body+=chunk;if(body.length>20000){send(413,{error:"Richiesta troppo grande"});return}}
+  const d=JSON.parse(body);
+  if(d.action==="market"){send(200,await marketData());return}
+  if(d.action==="create"||d.action==="join"){
+   const name=String(d.name||"Giocatore").trim().slice(0,24)||"Giocatore";let r;
+   if(d.action==="create"){
+    const mode=d.mode==="market"?"market":"formation",count=Number(d.count)===10?10:5;
+    let rounds,dataMode="historical";
+    if(mode==="market"){const data=await marketData();dataMode=data.mode;rounds=game.market(count,data.players)}
+    else rounds=game.formation(5,["Mondiale","Europeo","Champions League"].includes(d.competition)?d.competition:"all");
+    if(rounds.length<(mode==="formation"?5:count)){send(503,{error:"Dati insufficienti per la partita."});return}
+    let code;do{code=crypto.randomBytes(3).toString("hex").toUpperCase()}while(rooms.has(code));
+    r={id:crypto.randomUUID(),code,mode,dataMode,rounds,round:0,phase:"wait",deadline:0,created:Date.now(),players:[]};rooms.set(code,r);
+   }else{
+    r=rooms.get(String(d.code||"").toUpperCase());
+    if(!r||r.phase!=="wait"||r.players.length!==1||r.mode!==d.mode){send(400,{error:"Stanza non disponibile."});return}
+    if(r.players[0].name.toLowerCase()===name.toLowerCase()){send(400,{error:"Scegli un nome diverso."});return}
+   }
+   const p={id:r.players.length,token:token(),name,score:0,answer:null,result:null};r.players.push(p);
+   if(r.players.length===2){r.phase="play";r.deadline=Date.now()+duration}
+   send(200,{token:p.token,state:view(r,p)});return;
+  }
+  const r=rooms.get(String(d.code||"").toUpperCase()),p=r?.players.find(p=>p.token===d.token);
+  if(!p){send(400,{error:"Stanza non disponibile."});return}
+  advance(r);
+  if(d.action==="answer"&&r.phase==="play"&&p.answer===null&&d.round===r.round&&valid(r.rounds[r.round],d.answer))p.answer=d.answer;
+  if(d.action==="leave"){rooms.delete(r.code);send(200,{ok:true});return}
+  send(200,{state:view(r,p)});
+ }catch{send(400,{error:"Richiesta non valida."})}
+}
+setInterval(()=>{for(const [code,r] of rooms)if(Date.now()-r.created>7200000)rooms.delete(code)},60000).unref();
+module.exports={handle,valid};

@@ -4,7 +4,7 @@ import {resolve, join} from "node:path";
 const out=resolve("site");
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
-const files=["transfers-data.js","transfer-quiz.js","transfer-ui.js","careers.js","quiz-settings.js","quiz-ui.js","style.css","app.js","profile.js","questions.js","catalog.js","team-quiz.js","predictions.js","home-ui.js","community-ui.js","logo.png","stadium.svg","badges","pwa-icons","web-ui.js"];
+const files=["finals-data.js","market-snapshot.js","special-games.js","special-ui.js","portraits","transfers-data.js","transfer-quiz.js","transfer-ui.js","careers.js","quiz-settings.js","quiz-ui.js","style.css","app.js","profile.js","questions.js","catalog.js","team-quiz.js","predictions.js","home-ui.js","community-ui.js","logo.png","stadium.svg","badges","pwa-icons","web-ui.js"];
 for(const file of files)await cp(file,join(out,file),{recursive:true});
 let html=await readFile("index.html","utf8");
 html=html.replace('href="/"','href="./"')

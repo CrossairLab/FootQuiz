@@ -5,10 +5,10 @@ import {spawnSync} from "node:child_process";
 const runtimeDir=path.join(process.cwd(),".build","runtime");
 const root=process.cwd(),stage=path.join(root,".build","desktop-app"),dist=path.join(root,"dist");
 const runtime=["desktop-main.cjs","server.js","accounts.js","community.js","community-store.js","football.js","espn.js","openfootball.js",
-  "index.html","style.css","app.js","profile.js","questions.js","catalog.js","team-quiz.js","predictions.js","account.js","home-ui.js","community-ui.js","logo.png","stadium.svg"];
+  "quiz-settings.js","quiz-ui.js","careers.js","transfers-data.js","transfer-quiz.js","transfer-ui.js","finals-data.js","market-snapshot.js","special-games.js","special-ui.js","special-server.js","special-market.js","server-pwa.js","server-sw.js","manifest.webmanifest","web-ui.js","build-web.mjs","index.html","style.css","app.js","profile.js","questions.js","catalog.js","team-quiz.js","predictions.js","account.js","home-ui.js","community-ui.js","logo.png","stadium.svg"];
 await fs.rm(stage,{recursive:true,force:true});await fs.mkdir(stage,{recursive:true});await fs.mkdir(dist,{recursive:true});
 for(const f of runtime)await fs.copyFile(path.join(root,f),path.join(stage,f));
-await fs.cp(path.join(root,"badges"),path.join(stage,"badges"),{recursive:true});
+for(const dir of ["badges","portraits","pwa-icons"])await fs.cp(path.join(root,dir),path.join(stage,dir),{recursive:true});
 await fs.mkdir(path.join(stage,"data"));
 for(const f of await fs.readdir(path.join(root,"data")))if(f.endsWith(".json"))await fs.copyFile(path.join(root,"data",f),path.join(stage,"data",f));
 await fs.writeFile(path.join(stage,"package.json"),JSON.stringify({name:"footquiz-desktop",version:"1.2.0",main:"desktop-main.cjs"}));

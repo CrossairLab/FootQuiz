@@ -95,3 +95,13 @@ main{max-width:1320px}
 .visibility-setting{margin:12px 0;color:#c5d1e1;font-size:14px}
 .visibility-setting label{display:flex;align-items:center;gap:8px}
 .visibility-setting input{width:auto;accent-color:#ffcf32}
+
+/* Special modes */
+.special-mode{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:linear-gradient(145deg,#172844,#10192b);border:1px solid #354969;border-radius:20px;padding:22px;color:inherit;cursor:pointer;min-height:190px;transition:transform .2s,border-color .2s}
+.special-mode:hover{transform:translateY(-3px);border-color:#f5c843}.special-mode h3{margin:8px 0}.special-mode p{color:#b4c3d9;margin:0 0 16px}.special-mode .mode-link{margin-top:auto}
+#specialDialog{width:min(760px,94vw);max-height:90vh;overflow:auto}
+#specialBody label{display:block;margin:10px 0}#specialBody select,#specialBody input{display:block;width:100%;margin-top:5px}
+.special-actions,.special-head{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}.special-head{justify-content:space-between}.special-note{color:#aabbd2;font-size:.88rem}.special-clock{color:#f5c843;font-weight:700}
+.lineup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.lineup-slot{background:#1b2a41;border:1px solid #344760;border-radius:10px;padding:9px;min-width:0}.lineup-slot small,.market-player small{display:block;color:#aabbd2}.lineup-slot strong{font-size:.9rem;overflow-wrap:anywhere}
+.market-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.market-player{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:1px solid #354969;border-radius:16px;background:#17243a;padding:12px;min-width:0}.market-player img{width:100%;height:160px;object-fit:contain;border-radius:10px;background:#0d1728}.market-player a,#specialBody>a{font-size:.75rem;color:#91c7ff;overflow-wrap:anywhere}
+@media(max-width:520px){.lineup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-player img{height:110px}.market-cards{gap:7px}}
