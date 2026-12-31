@@ -1,0 +1,48 @@
+name: Windows release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import source archive
+        shell: pwsh
+        run: |
+          if (Test-Path footquiz-source.zip) {
+            tar -xf footquiz-source.zip
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            Remove-Item -LiteralPath footquiz-source.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Import FootQuiz source"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            git push
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          architecture: x64
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:windows
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tag = "v$version"
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Output "Release $tag gia presente."
+          } else {
+            gh release create $tag dist/FootQuiz-Windows-x64.zip --repo $env:GITHUB_REPOSITORY --target (git rev-parse HEAD) --title "FootQuiz $tag" --notes "Versione desktop Windows x64. Estrai lo ZIP e apri FootQuiz.exe."
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
