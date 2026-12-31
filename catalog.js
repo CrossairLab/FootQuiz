@@ -18,9 +18,27 @@ const FootCatalog=(()=>{
   ["Gonzalo Higuaín","Rangers","Celtic","Aberdeen","Hearts","Hibernian","Dundee","Dundee United","Kilmarnock","Motherwell","St Mirren","St Johnstone","Ross County","Partick Thistle","Falkirk"].forEach(n=>groups[n==="Gonzalo Higuaín"?"player":"club"].add(n));
   const normalize=name=>String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
   const same=(a,b)=>normalize(a)===normalize(b);
-  function options(q){let seen=new Set();return [...groups[kind(q)]].filter(n=>{let key=normalize(n);if(seen.has(key))return false;seen.add(key);return true})}
+  const transfer=typeof module!=="undefined"&&module.exports?require("./transfers-data.js"):typeof FootTransferData!=="undefined"?FootTransferData:null;
+  const transferNames=transfer?{player:transfer.players.map(p=>p[0]),club:transfer.clubs}:null;
+  const normalized=new Map();
+  function candidates(q,query){
+    const names=options(q);
+    if(q.type!=="transfer"||!transferNames)return names;
+    const search=normalize(query);if(!search)return [];
+    const key=q.answerKind;
+    if(!normalized.has(key))normalized.set(key,names.map(n=>[n,normalize(n),n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z0-9]+/).filter(Boolean)]));
+    const exact=[],prefix=[],near=[],grams=[];
+    for(const [name,n,words] of normalized.get(key)){
+      if(n===search){exact.push(name);continue}
+      if(n.includes(search)||words.some(w=>w.startsWith(search))){prefix.push(name);continue}
+      if(search.length>=3&&words.some(w=>w.includes(search.slice(0,3))||w.includes(search.slice(-3))))near.push(name);
+      else if(search.length>=3&&words.some(w=>w[0]===search[0]&&Math.abs(w.length-search.length)<4))grams.push(name);
+    }
+    return [...exact,...prefix,...near,...grams].slice(0,120);
+  }
+  function options(q){if(q.type==="transfer"&&transferNames)return transferNames[q.answerKind]||[];let seen=new Set();return [...groups[kind(q)]].filter(n=>{let key=normalize(n);if(seen.has(key))return false;seen.add(key);return true})}
   const all=new Set(Object.values(groups).flatMap(s=>[...s]));
-  return {options,same,has:name=>all.has(name)};
+  return {options,candidates,same,has:name=>all.has(name)};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=FootCatalog;
 

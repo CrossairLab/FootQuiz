@@ -14,7 +14,7 @@ const duration = 20000, reveal = 6000, triviaCount = 5, badgeCount = 10;
 const shuffle = list => { const a = [...list]; for(let i=a.length-1;i>0;i--){const j=crypto.randomInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a };
 function advance(r) {
   const now=Date.now();
-  if(r.phase==="play" && now>=r.deadline){
+  if(r.phase==="play" && (now>=r.deadline || r.players.every(p=>p.answer!==null))){
     r.phase="reveal";r.deadline=now+reveal;
     r.players.forEach(p=>{p.last=p.answer;const a=r.questions[r.round].a.find(a=>catalog.same(a[0],p.answer));p.points=a?a[1]:0;p.score+=p.points});
   } else if(r.phase==="reveal" && now>=r.deadline){
@@ -33,7 +33,7 @@ function state(r,token){
 function respond(res,status,data){res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});res.end(JSON.stringify(data))}
 function add(r,name,title,icon,photo,accountId){const token=crypto.randomBytes(18).toString("hex");r.players.push({token,id:r.players.length,name,accountId,title:String(title||"Esordiente").slice(0,40),icon:String(icon||"⚽").slice(0,8),photo:typeof photo==="string"&&photo.startsWith("data:image/jpeg;base64,")&&photo.length<100000?photo:"",score:0,answer:null,last:null});return token}
 function start(r){if(r.players.length===r.capacity){r.phase="play";r.deadline=Date.now()+duration}}
-const files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/app.js":"app.js","/careers.js":"careers.js","/quiz-settings.js":"quiz-settings.js","/quiz-ui.js":"quiz-ui.js","/profile.js":"profile.js","/questions.js":"questions.js","/catalog.js":"catalog.js","/team-quiz.js":"team-quiz.js","/predictions.js":"predictions.js","/account.js":"account.js","/logo.png":"logo.png","/home-ui.js":"home-ui.js","/stadium.svg":"stadium.svg","/community-ui.js":"community-ui.js"};
+const files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/app.js":"app.js","/transfers-data.js":"transfers-data.js","/transfer-quiz.js":"transfer-quiz.js","/transfer-ui.js":"transfer-ui.js","/careers.js":"careers.js","/quiz-settings.js":"quiz-settings.js","/quiz-ui.js":"quiz-ui.js","/profile.js":"profile.js","/questions.js":"questions.js","/catalog.js":"catalog.js","/team-quiz.js":"team-quiz.js","/predictions.js":"predictions.js","/account.js":"account.js","/logo.png":"logo.png","/home-ui.js":"home-ui.js","/stadium.svg":"stadium.svg","/community-ui.js":"community-ui.js"};
 const types={".webmanifest":"application/manifest+json",".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".png":"image/png",".svg":"image/svg+xml"};
 http.createServer(async(req,res)=>{
   const url=new URL(req.url,"http://localhost");

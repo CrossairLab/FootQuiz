@@ -113,7 +113,11 @@ const FootQuizSettings=(()=>{
   const source=s.theme==="all"?[...original.map(enrich),...bank()]:[...original.filter(q=>related[s.theme]?.test(q.q)).map(enrich),...bank(s.theme)];
   const unique=[...new Map(source.map(q=>[q.q,q])).values()];
   const preferred=shuffle(unique.filter(q=>q.level===s.level),random);
-  return [...preferred,...shuffle(unique.filter(q=>q.level!==s.level),random)].slice(0,s.rounds);
+  const base=[...preferred,...shuffle(unique.filter(q=>q.level!==s.level),random)];
+  const transfers=typeof module!=="undefined"&&module.exports?require("./transfer-quiz.js"):typeof FootTransferQuiz!=="undefined"?FootTransferQuiz:null;
+  if(!transfers)return base.slice(0,s.rounds);
+  const added=transfers.select(s.theme,s.level,Math.floor(s.rounds/2),random);
+  return shuffle([...base.slice(0,s.rounds-added.length),...added],random);
  }
  return {themes,levels,rounds,normalize,bank,selectQuestions,enrich};
 })();

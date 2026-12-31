@@ -116,7 +116,7 @@ function suggest(){
   selected=null;active=-1;let q=$("answer").value.trim(),box=$("suggest");box.replaceChildren();choices=[];
   $("confirm").disabled=true;
   if(!normalize(q)||!current){box.hidden=true;return}
-  let names=FootCatalog.options(current);
+  let names=FootCatalog.candidates(current,q);
   let exactMatches=names.filter(name=>exact(name,q));
   if(exactMatches.length===1){selected=[exactMatches[0]];$("confirm").disabled=false}
   if(normalize(q).length<2){box.hidden=true;return}
@@ -153,7 +153,7 @@ async function enterRoom(action){
     let data=await api({action,name,title:FootProfile.title,icon:FootProfile.icon,photo:FootProfile.photo,capacity:mode==="trio"?3:2,kind:mode==="teamOnline"?"badge":"trivia",...getQuizSettings("room",difficulty,mode),code:$("roomCode").value.trim().toUpperCase()});
     if(gen!==generation)return;
     session={code:data.state.code,token:data.token};apply(data.state);
-    poll=setInterval(async()=>{if(busy)return;busy=true;try{let d=await api({action:"state",...session});if(gen===generation)apply(d.state)}catch(e){if(gen===generation){$("error").textContent=e.message}}finally{busy=false}},700);
+    poll=setInterval(async()=>{if(busy)return;busy=true;try{let d=await api({action:"state",...session});if(gen===generation)apply(d.state)}catch(e){if(gen===generation){$("error").textContent=e.message}}finally{busy=false}},350);
     timer=setInterval(tickClock,100);
   }catch(e){$("error").textContent=e.message==="Failed to fetch"?"Avvia il server con npm start per giocare online.":e.message}finally{busy=false}
 }
