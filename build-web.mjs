@@ -8,9 +8,9 @@ const files=["style.css","app.js","profile.js","questions.js","catalog.js","team
 for(const file of files)await cp(file,join(out,file),{recursive:true});
 let html=await readFile("index.html","utf8");
 html=html.replace('href="/"','href="./"')
- .replace('<title>','<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./pwa-icons/icon-180.png"><title>')
+  .replace('<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/pwa-icons/icon-180.png">','<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./pwa-icons/icon-180.png">')
  .replace('<script src="questions.js">','<script src="web-mode.js"></script><script src="web-football.js"></script><script src="questions.js">')
- .replace('<script src="account.js"></script>','')
+ .replace('<script src="account.js"></script>','').replace('<script src="server-pwa.js"></script>','')
  .replace('</body>','<script src="web-ui.js"></script></body>');
 await writeFile(join(out,"index.html"),html);
 await writeFile(join(out,"web-mode.js"),"window.FootWeb={static:true};");
@@ -35,3 +35,4 @@ self.addEventListener("fetch",e=>{
  e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request)));
 });\n`);
 console.log("FootQuiz PWA pronta in site/ · "+assets.length+" file");
+

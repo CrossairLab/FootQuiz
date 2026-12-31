@@ -33,9 +33,10 @@ function respond(res,status,data){res.writeHead(status,{"Content-Type":"applicat
 function add(r,name,title,icon,photo,accountId){const token=crypto.randomBytes(18).toString("hex");r.players.push({token,id:r.players.length,name,accountId,title:String(title||"Esordiente").slice(0,40),icon:String(icon||"⚽").slice(0,8),photo:typeof photo==="string"&&photo.startsWith("data:image/jpeg;base64,")&&photo.length<100000?photo:"",score:0,answer:null,last:null});return token}
 function start(r){if(r.players.length===r.capacity){r.phase="play";r.deadline=Date.now()+duration}}
 const files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/app.js":"app.js","/profile.js":"profile.js","/questions.js":"questions.js","/catalog.js":"catalog.js","/team-quiz.js":"team-quiz.js","/predictions.js":"predictions.js","/account.js":"account.js","/logo.png":"logo.png","/home-ui.js":"home-ui.js","/stadium.svg":"stadium.svg","/community-ui.js":"community-ui.js"};
-const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".png":"image/png",".svg":"image/svg+xml"};
+const types={".webmanifest":"application/manifest+json",".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".png":"image/png",".svg":"image/svg+xml"};
 http.createServer(async(req,res)=>{
   const url=new URL(req.url,"http://localhost");
+  if(req.method==="GET" && ["/pwa-icons/icon-180.png","/pwa-icons/icon-192.png","/pwa-icons/icon-512.png","/manifest.webmanifest","/server-pwa.js","/server-sw.js"].includes(url.pathname)){const file=url.pathname.slice(1);res.writeHead(200,{"Content-Type":types[path.extname(file)]});fs.createReadStream(path.join(__dirname,file)).pipe(res);return}
   if(req.method==="GET"&&url.pathname==="/api/status"){respond(res,200,{ok:true});return}
   if(url.pathname.startsWith("/api/community/")){await community.handle(req,res,url);return}
   if(url.pathname.startsWith("/api/account/")){
@@ -102,6 +103,8 @@ http.createServer(async(req,res)=>{
   }catch{respond(res,400,{error:"Richiesta non valida."})}
 }).listen(Number(process.env.PORT)||3000,process.env.HOST||"0.0.0.0",()=>console.log("FootQuiz disponibile su http://localhost:"+(process.env.PORT||3000)));
 setInterval(()=>{for(const [code,r] of rooms){if(Date.now()-r.created>2*60*60*1000 || (r.phase==="wait"&&Date.now()-r.created>15*60*1000))rooms.delete(code)}},60000).unref();
+
+
 
 
 

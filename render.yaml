@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: futquiz
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_VERSION
+        value: 24.13.0
+      - key: FOOTQUIZ_HTTPS
+        value: "1"
