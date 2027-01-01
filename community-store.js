@@ -31,13 +31,13 @@ function leaderboard(id,scope){
   const since=scope==="week"?weekStart():0;
   const friendsOnly=scope==="friends";
   if(friendsOnly&&!id)throw Error("Accedi per vedere la classifica tra amici.");
-  return db.prepare(`SELECT a.username,COUNT(m.match_id) AS played,COALESCE(SUM(m.won),0) AS wins,
+  return db.prepare(`SELECT a.username,a.profile,COUNT(m.match_id) AS played,COALESCE(SUM(m.won),0) AS wins,
     COALESCE(SUM(m.score),0) AS points
     FROM accounts a JOIN community_matches m ON a.id=m.account_id
     JOIN community_visibility v ON v.account_id=a.id AND v.public=1
     WHERE m.played_at>=? ${friendsOnly?"AND (a.id=? OR a.id IN (SELECT friend_id FROM community_friends WHERE account_id=?))":""}
     GROUP BY a.id ORDER BY wins DESC,points DESC,played ASC,a.username COLLATE NOCASE LIMIT 100`)
-    .all(...(friendsOnly?[since,id,id]:[since])).map((r,i)=>({...r,position:i+1}));
+    .all(...(friendsOnly?[since,id,id]:[since])).map((r,i)=>{let team="";try{team=JSON.parse(r.profile||"{}").team||""}catch{}return {username:r.username,team,played:r.played,wins:r.wins,points:r.points,position:i+1}});
 }
 function friends(id){return db.prepare("SELECT a.username FROM community_friends f JOIN accounts a ON a.id=f.friend_id WHERE f.account_id=? ORDER BY a.username").all(id).map(r=>r.username)}
 function follow(id,name,remove=false){

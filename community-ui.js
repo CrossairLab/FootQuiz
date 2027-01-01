@@ -10,6 +10,7 @@ function eventQuestions(level,count=5){
 }
 (()=>{
   const $=id=>document.getElementById(id),dialog=$("communityDialog"),content=$("communityContent");
+  const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
   const el=(tag,text,cls)=>{let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
   const button=(label,fn)=>{let b=el("button",label,"secondary");b.type="button";b.onclick=fn;return b};
   const notice=t=>$("communityNotice").textContent=t;
@@ -48,8 +49,8 @@ function eventQuestions(level,count=5){
       box.append(el("small",scope==="week"?"Settimana da lunedì UTC · duelli online con account":"Duelli online con account · vittorie e punti"));
       if(!data.rows.length){box.append(el("p","Nessuna partita classificata per ora."));return}
       const table=el("table",undefined,"standings-table"),head=el("tr");
-      ["#","Giocatore","Vittorie","Punti"].forEach(x=>head.append(el("th",x)));table.append(head);
-      data.rows.forEach(r=>{let tr=el("tr");[r.position,r.username,r.wins,r.points].forEach(x=>tr.append(el("td",x)));table.append(tr)});box.append(table);
+      ["#","Giocatore","Squadra","Vittorie","Punti"].forEach(x=>head.append(el("th",x)));table.append(head);
+      data.rows.forEach(r=>{let tr=el("tr");tr.append(el("td",r.position),el("td",r.username));let teamCell=el("td",undefined,"standing-team");let team=typeof FootTeams!=="undefined"&&FootTeams.find(t=>normalize(t.name)===normalize(r.team||""));if(team){let img=el("img");img.src="/"+team.image;img.alt="Stemma "+team.name;img.loading="lazy";teamCell.append(img,el("span",r.team))}else teamCell.append(el("span",r.team||"—"));tr.append(teamCell,el("td",r.wins),el("td",r.points));table.append(tr)});box.append(table);
     }catch(e){box.replaceChildren(el("p",e.message))}
   }
   let currentScope="global";

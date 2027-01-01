@@ -22,6 +22,7 @@ function tables(data){
     if(node.standings?.entries?.length){
       result.push({group:node.name||"",table:node.standings.entries.map(e=>({
         position:stat(e,"rank"),team:e.team?.displayName||e.team?.name,played:stat(e,"gamesPlayed"),
+        teamLogo:e.team?.logos?.[0]?.href||"",
         points:stat(e,"points"),wins:stat(e,"wins"),draws:stat(e,"ties"),losses:stat(e,"losses"),
         gf:stat(e,"pointsFor"),ga:stat(e,"pointsAgainst")
       })).sort((a,b)=>(a.position??999)-(b.position??999))});
@@ -45,8 +46,14 @@ function eventToMatch(e,code){
   if(/POSTPONED|CANCELED|CANCELLED/.test(name))status="CANCELLED";
   if(/HALFTIME|INTERMISSION/.test(name))status="PAUSED";
   const number=v=>v!==undefined&&v!==null&&v!==""&&Number.isFinite(Number(v))?Number(v):null;
+  const decimal=v=>{let n=Number(String(v??"").replace("+",""));if(!Number.isFinite(n)||!n)return null;return Number((n>0?1+n/100:1+100/Math.abs(n)).toFixed(3))};
+  const markets=(c.odds||[]).find(o=>o.moneyline?.home&&o.moneyline?.away);
+  const line=markets?.overUnder??markets?.total?.over?.close?.line?.replace(/^o/i,"");
+  const quote=(x)=>decimal(x?.close?.odds??x?.open?.odds);
+  const odds=markets?{provider:markets.provider?.displayName||"ESPN",updated:Date.now(),result:{home:quote(markets.moneyline.home),draw:quote(markets.moneyline.draw||markets.drawOdds),away:quote(markets.moneyline.away)},totalLine:Number(line)||2.5,over:quote(markets.total?.over),under:quote(markets.total?.under)}:null;
   return {id:"espn-"+e.id,league:code,date:e.date,status,minute:c.status?.displayClock||e.status?.displayClock,
     home:home.team?.displayName||"Da definire",away:away.team?.displayName||"Da definire",
+    homeLogo:home.team?.logo||"",awayLogo:away.team?.logo||"",odds,
     score:status==="SCHEDULED"?{}:{home:number(home.score),away:number(away.score)},
     duration:/PENALT/.test(name)?"PENALTY_SHOOTOUT":/AET|EXTRA_TIME/.test(name)?"EXTRA_TIME":"REGULAR"};
 }

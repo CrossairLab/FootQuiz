@@ -72,6 +72,130 @@ Arjen Robben|Paesi Bassi|PSV Eindhoven,Chelsea,Real Madrid,Bayern Monaco|cl
 Franck Ribéry|Francia|Marsiglia,Bayern Monaco,Fiorentina,Salernitana|cl
 Lilian Thuram|Francia|Monaco,Parma,Juventus,Barcellona|wc,eu
 Patrick Vieira|Francia|Milan,Arsenal,Juventus,Inter,Manchester City|wc,eu
+Zinedine Zidane|Francia|Juventus,Real Madrid|wc,eu,cl
+David Trezeguet|Francia|Monaco,Juventus,Hércules,River Plate|wc,eu
+Thierry Henry|Francia|Monaco,Juventus,Arsenal,Barcellona,New York Red Bulls|wc,eu,cl
+Roberto Carlos|Brasile|Inter,Real Madrid,Fenerbahçe,Corinthians|wc,cl
+Cafu|Brasile|Roma,Milan|wc,cl
+Romário|Brasile|PSV Eindhoven,Barcellona,Valencia|wc
+Roberto Baggio|Italia|Juventus,Milan,Inter,Bologna
+Alessandro Del Piero|Italia|Juventus,Sydney FC|wc,cl
+Giorgio Chiellini|Italia|Livorno,Juventus,LAFC|eu
+Leonardo Bonucci|Italia|Bari,Juventus,Milan,Union Berlin|eu
+Gianluca Vialli|Italia|Cremonese,Sampdoria,Juventus,Chelsea|cl
+Filippo Inzaghi|Italia|Juventus,Milan|wc,cl
+Alessandro Costacurta|Italia|Milan|cl
+Marco van Basten|Paesi Bassi|Ajax,Milan|eu,cl
+Ruud Gullit|Paesi Bassi|Milan,Sampdoria,Chelsea|eu,cl
+Dennis Bergkamp|Paesi Bassi|Ajax,Inter,Arsenal|eu
+Clarence Seedorf|Paesi Bassi|Ajax,Real Madrid,Inter,Milan|cl
+Edwin van der Sar|Paesi Bassi|Ajax,Juventus,Fulham,Manchester United|eu,cl
+Xabi Alonso|Spagna|Liverpool,Real Madrid,Bayern Monaco|wc,eu,cl
+Fernando Hierro|Spagna|Real Madrid,Bolton Wanderers|wc,eu,cl
+Iker Casillas|Spagna|Real Madrid,Porto|wc,eu,cl
+Raúl|Spagna|Real Madrid,Schalke 04|cl
+Fernando Morientes|Spagna|Real Madrid,Liverpool,Monaco|cl
+David Silva|Spagna|Valencia,Manchester City,Real Sociedad|wc,eu
+Juan Mata|Spagna|Chelsea,Manchester United|wc,eu,cl
+Wayne Rooney|Inghilterra|Everton,Manchester United,DC United,Derby County|cl
+Steven Gerrard|Inghilterra|Liverpool,LA Galaxy|cl
+Frank Lampard|Inghilterra|Chelsea,Manchester City,New York City|cl
+John Terry|Inghilterra|Chelsea|cl
+Ashley Cole|Inghilterra|Arsenal,Chelsea,Roma|cl
+Rio Ferdinand|Inghilterra|Leeds United,Manchester United|cl
+Paul Scholes|Inghilterra|Manchester United|cl
+Ryan Giggs|Galles|Manchester United|cl
+Roy Keane|Irlanda|Manchester United,Celtic|cl
+Didier Drogba|Costa d’Avorio|Chelsea,Galatasaray|cl
+Yaya Touré|Costa d’Avorio|Barcellona,Manchester City|cl
+Samuel Eto’o|Camerun|Barcellona,Inter,Chelsea|cl
+Jay-Jay Okocha|Nigeria|Paris Saint-Germain,Bolton Wanderers
+George Weah|Liberia|Paris Saint-Germain,Milan,Chelsea
+Michael Essien|Ghana|Chelsea,Real Madrid,Milan
+Hristo Stoichkov|Bulgaria|Barcellona,Parma
+Andriy Shevchenko|Ucraina|Milan,Chelsea,Dynamo Kyiv|cl
+Pavel Nedvěd|Repubblica Ceca|Juventus,Lazio
+Gheorghe Hagi|Romania|Real Madrid,Barcellona,Galatasaray
+Gabriel Batistuta|Argentina|Fiorentina,Roma,Inter
+Juan Román Riquelme|Argentina|Barcellona,Villarreal,Boca Juniors
+Carlos Tevez|Argentina|Manchester United,Manchester City,Juventus,Boca Juniors|cl
+Javier Mascherano|Argentina|Liverpool,Barcellona|cl
+Diego Forlán|Uruguay|Manchester United,Atlético Madrid,Inter
+Luis Figo|Portogallo|Barcellona,Real Madrid,Inter|cl
+Deco|Portogallo|Porto,Barcellona,Chelsea|cl
+Pepe|Portogallo|Porto,Real Madrid|eu,cl
+Eusébio|Portogallo|Benfica|cl
+Rui Costa|Portogallo|Fiorentina,Milan,Benfica|cl
+Lothar Matthäus|Germania|Bayern Monaco,Inter|wc,eu
+Jürgen Klinsmann|Germania|Inter,Monaco,Bayern Monaco|wc,eu
+Miroslav Klose|Germania|Lazio,Bayern Monaco|wc
+Philipp Lahm|Germania|Bayern Monaco|wc,cl
+Bastian Schweinsteiger|Germania|Bayern Monaco,Manchester United|wc,cl
+Oliver Kahn|Germania|Bayern Monaco|cl
+Rivaldo|Brasile|Barcellona,Milan,Olympiacos|wc,cl
+Ronaldo Nazário|Brasile|Barcellona,Inter,Real Madrid,Milan|wc
+Kaká|Brasile|Milan,Real Madrid|wc,cl
+Lúcio|Brasile|Bayern Monaco,Inter,Juventus|wc,cl
+Júlio César|Brasile|Inter,Queens Park Rangers|cl
+Dani Alves|Brasile|Barcellona,Juventus,Paris Saint-Germain|wc,cl
+Marcelo|Brasile|Real Madrid,Olympiacos|cl
+Oscar|Brasile|Chelsea,Shanghai Port
+Radamel Falcao|Colombia|Atlético Madrid,Monaco,Manchester United,Chelsea
+James Rodríguez|Colombia|Monaco,Real Madrid,Bayern Monaco
+Son Heung-min|Corea del Sud|Tottenham,Bayer Leverkusen
+Park Ji-sung|Corea del Sud|Manchester United,PSV Eindhoven|cl
+Shinji Kagawa|Giappone|Borussia Dortmund,Manchester United
+Didier Zokora|Costa d’Avorio|Tottenham,Sevilla
+Sergio Agüero|Argentina|Atlético Madrid,Manchester City,Barcellona
+David Villa|Spagna|Valencia,Barcellona,Atlético Madrid|wc,eu,cl
+Carles Puyol|Spagna|Barcellona|wc,eu,cl
+Andrés Iniesta|Spagna|Barcellona,Vissel Kobe|wc,eu,cl
+Hernán Crespo|Argentina|Parma,Inter,Chelsea,Milan
+Gonzalo Higuaín|Argentina|Real Madrid,Napoli,Juventus,Chelsea
+Franck Ribéry|Francia|Bayern Monaco,Fiorentina,Salernitana|cl
+Arjen Robben|Paesi Bassi|Chelsea,Real Madrid,Bayern Monaco|cl
+Samuel Eto’o|Camerun|Maiorca,Barcellona,Inter|cl
+Ruud van Nistelrooy|Paesi Bassi|Manchester United,Real Madrid,Bayern Monaco
+Pelé|Brasile|Santos,New York Cosmos
+Garrincha|Brasile|Botafogo
+Zico|Brasile|Udinese,Flamengo
+Sócrates|Brasile|Fiorentina,Corinthians
+Falcão|Brasile|Roma,Internacional
+Careca|Brasile|Napoli,Inter,Valencia
+Tostão|Brasile|Cruzeiro
+Jairzinho|Brasile|Botafogo,Olympique Marsiglia
+Rivelino|Brasile|Fluminense,Corinthians
+Didi|Brasile|Real Madrid,Botafogo
+Diego Maradona|Argentina|Barcellona,Napoli,Sevilla,Boca Juniors
+Mario Kempes|Argentina|Valencia,Hércules
+Michel Platini|Francia|Juventus,Nancy
+Just Fontaine|Francia|Reims
+Jean-Pierre Papin|Francia|Milan,Bayern Monaco
+Michel Laudrup|Danimarca|Barcellona,Real Madrid,Juventus,Ajax
+Bobby Charlton|Inghilterra|Manchester United
+Bobby Moore|Inghilterra|West Ham United
+Ferenc Puskás|Ungheria|Real Madrid
+Lev Yashin|Russia|Dynamo Mosca
+Dino Zoff|Italia|Napoli,Juventus
+Gerd Müller|Germania|Bayern Monaco
+Franz Beckenbauer|Germania|Bayern Monaco,New York Cosmos
+Uwe Seeler|Germania|Amburgo
+Matthias Sammer|Germania|Borussia Dortmund,Inter
+Karl-Heinz Rummenigge|Germania|Bayern Monaco,Inter
+Johan Cruijff|Paesi Bassi|Ajax,Barcellona
+Eric Cantona|Francia|Manchester United,Leeds United
+Gianfranco Zola|Italia|Napoli,Parma,Chelsea,Cagliari
+Mark Hughes|Galles|Manchester United,Barcellona,Bayern Monaco,Chelsea
+Ian Rush|Galles|Liverpool,Juventus,Leeds United
+Alan Shearer|Inghilterra|Blackburn Rovers,Newcastle United
+Marek Hamšík|Slovacchia|Napoli,Trabzonspor
+Edgar Davids|Paesi Bassi|Ajax,Juventus,Milan,Inter,Barcellona
+Jaap Stam|Paesi Bassi|Manchester United,Lazio,Milan,Ajax
+Roy Makaay|Paesi Bassi|Deportivo La Coruña,Bayern Monaco
+Nwankwo Kanu|Nigeria|Ajax,Inter,Arsenal
+Hidetoshi Nakata|Giappone|Perugia,Roma,Parma,Fiorentina
+Landon Donovan|Stati Uniti|LA Galaxy,Everton,Bayern Monaco
+Tim Howard|Stati Uniti|Manchester United,Everton
 `.trim().split("\n");
  const people=new Map(),criteria=new Map();
  function person(name){name=aliases[name]||name;let id=norm(name);if(!people.has(id))people.set(id,{id,name,tags:new Set()});return people.get(id)}

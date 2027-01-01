@@ -128,8 +128,11 @@ const FootProfile=(()=>{
   function predictionReward(id){
     let key="prediction-"+id;if(p.awards.includes(key))return false;
     p.awards.push(key);p.awards=p.awards.slice(-1000);p.balance+=20;p.earned+=20;save();update();return true;
-  }  function snapshot(){return JSON.parse(JSON.stringify(p))}
-  function restore(data){p={...initial(),...(data||{})};save();update()}  update();return {award,recordPlay,dailyReward,predictionReward,snapshot,restore,get name(){return p.name},get title(){return title()},get icon(){return item(p.avatar).icon},get photo(){return p.photo||""}};
+  }
+  function spendCoins(amount){if(!Number.isSafeInteger(amount)||amount<1||p.balance<amount)return false;p.balance-=amount;save();update();return true}
+  function wagerReward(id,amount){let key="wager-"+id;if(!id||p.awards.includes(key)||!Number.isSafeInteger(amount)||amount<0||!Number.isSafeInteger(p.balance+amount)||!Number.isSafeInteger(p.earned+amount))return false;p.awards.push(key);p.awards=p.awards.slice(-1000);p.balance+=amount;p.earned+=amount;save();update();return true}
+  function snapshot(){return JSON.parse(JSON.stringify(p))}
+  function restore(data){p={...initial(),...(data||{})};save();update()}  update();return {award,recordPlay,dailyReward,predictionReward,spendCoins,wagerReward,snapshot,restore,get name(){return p.name},get balance(){return p.balance},get title(){return title()},get icon(){return item(p.avatar).icon},get photo(){return p.photo||""}};
 })();
 
 

@@ -28,7 +28,7 @@
   actions.append(btn("▶ Contro il bot",()=>startBot(playerName()),"primary"),btn("Crea stanza online",()=>online({action:"create",name:playerName(),level},error)));
   const join=el("details",undefined,"special-join"),[codeWrap,code]=field("Codice stanza","ABC123");code.maxLength=6;
   join.append(el("summary","Entra nella stanza di un amico"),codeWrap,btn("Entra",()=>online({action:"join",name:playerName(),code:code.value.trim().toUpperCase()},error),"primary"));
-  body.append(actions,join,error,el("p","Ogni turno dura 45 secondi. Un errore passa il turno all’avversario.","special-note"));
+  body.append(actions,join,error,el("p","Archivio ampliato · "+FootTrisData.people.length+" calciatori tra rose, carriere e finali storiche. Ogni turno dura 45 secondi; un errore passa il turno all’avversario.","special-note"));
  }
  function startBot(name){
   clear();local=true;state={phase:"play",level,you:"X",players:[{name,mark:"X"},{name:"Bot",mark:"O"}],board:G.create(level)};

@@ -24,7 +24,7 @@ async function feed(){
   let data=await request("/matches?dateFrom="+day(-2)+"&dateTo="+day(5)+"&competitions="+comps.map(c=>c.id).join(","));
   return {leagues:comps.map(c=>({code:c.code,name:leagues[c.code]})),matches:(data.matches||[]).filter(m=>Object.hasOwn(leagues,m.competition?.code)).map(m=>({
     id:m.id,league:m.competition.code,date:m.utcDate,status:m.status,minute:m.minute,
-    home:m.homeTeam?.name||"Da definire",away:m.awayTeam?.name||"Da definire",
+    home:m.homeTeam?.name||"Da definire",away:m.awayTeam?.name||"Da definire",homeLogo:m.homeTeam?.crest||"",awayLogo:m.awayTeam?.crest||"",
     score:m.score?.fullTime||{},regular:m.score?.regularTime||null,duration:m.score?.duration
   })),updated:Date.now()};
 }
@@ -32,7 +32,7 @@ async function standings(code){
   if(!process.env.FOOTBALL_DATA_TOKEN)return require("./espn.js").standings(code);
   let comps=await available();if(!comps.some(c=>c.code===code))throw Error("Classifica non disponibile nel piano dati.");
   let data=await request("/competitions/"+code+"/standings",30000);
-  return {tables:(data.standings||[]).filter(t=>t.type==="TOTAL").map(t=>({group:t.group||"",table:t.table.map(r=>({position:r.position,team:r.team.name,played:r.playedGames,points:r.points}))}))};
+  return {tables:(data.standings||[]).filter(t=>t.type==="TOTAL").map(t=>({group:t.group||"",table:t.table.map(r=>({position:r.position,team:r.team.name,teamLogo:r.team.crest||"",played:r.playedGames,points:r.points}))}))};
 }
 async function detail(id){
   if(/^espn-\d+$/.test(id))return require("./espn.js").detail(id);
