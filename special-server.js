@@ -6,7 +6,7 @@ function advance(r){
  const now=Date.now();
  if(r.phase==="play"&&(now>=r.deadline||r.players.every(p=>p.answer!==null))){
   r.phase="reveal";r.deadline=now+reveal;
-  for(const p of r.players){p.result=game.grade(r.rounds[r.round],p.answer);p.score+=p.result.points}
+  for(const p of r.players){p.result=game.grade(r.rounds[r.round],p.answer);p.score+=p.result.points;if(r.mode==="market"){p.streak=p.result.points?p.streak+1:0;p.best=Math.max(p.best,p.streak)}}
  }else if(r.phase==="reveal"&&now>=r.deadline){
   if(r.round===r.rounds.length-1){r.phase="end";r.deadline=0}
   else {r.round++;r.phase="play";r.deadline=now+(r.mode==="formation"?180000:duration);for(const p of r.players){p.answer=null;p.result=null}}
@@ -21,7 +21,7 @@ function view(r,p){
  return {id:r.id,code:r.code,phase:r.phase,round:r.round,total:r.rounds.length,deadline:r.deadline,now:Date.now(),you:p.id,mode:r.mode,dataMode:r.dataMode,
   question,
   solution:r.phase==="reveal"||r.phase==="end"?{round:current,results:r.players.map(x=>x.result)}:null,
-  players:r.players.map(x=>({name:x.name,score:x.score})),answered:p.answer!==null};
+  players:r.players.map(x=>({name:x.name,score:x.score,streak:x.streak,best:x.best})),answered:p.answer!==null};
 }
 function valid(q,a){
  if(q.kind==="market")return a==="higher"||a==="lower";
@@ -37,7 +37,7 @@ async function handle(req,res){
   if(d.action==="create"||d.action==="join"){
    const name=String(d.name||"Giocatore").trim().slice(0,24)||"Giocatore";let r;
    if(d.action==="create"){
-    const mode=d.mode==="market"?"market":"formation",count=Number(d.count)===10?10:5;
+    const mode=d.mode==="market"?"market":"formation",count=[10,20].includes(Number(d.count))?Number(d.count):5;
     let rounds,dataMode="historical";
     if(mode==="market"){const data=await marketData();dataMode=data.mode;rounds=game.market(count,data.players)}
     else rounds=game.formation(5,["Mondiale","Europeo","Champions League"].includes(d.competition)?d.competition:"all");
@@ -49,7 +49,7 @@ async function handle(req,res){
     if(!r||r.phase!=="wait"||r.players.length!==1||r.mode!==d.mode){send(400,{error:"Stanza non disponibile."});return}
     if(r.players[0].name.toLowerCase()===name.toLowerCase()){send(400,{error:"Scegli un nome diverso."});return}
    }
-   const p={id:r.players.length,token:token(),name,score:0,answer:null,result:null};r.players.push(p);
+   const p={id:r.players.length,token:token(),name,score:0,streak:0,best:0,answer:null,result:null};r.players.push(p);
    if(r.players.length===2){r.phase="play";r.deadline=Date.now()+(r.mode==="formation"?180000:duration)}
    send(200,{token:p.token,state:view(r,p)});return;
   }

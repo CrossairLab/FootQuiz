@@ -143,3 +143,15 @@ main{max-width:1320px}
 @keyframes player-glow{from{filter:brightness(.9)}to{filter:brightness(1.18)}}
 @media(max-width:520px){.special-hero{grid-template-columns:1fr;padding:16px}.special-art{max-height:100px}.hero-market .special-art img{height:90px}.special-settings{grid-template-columns:1fr}.football-pitch{min-height:350px;padding:15px 3px}.shirt{width:29px;height:28px}.hang-keyboard{grid-template-columns:repeat(9,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.special-hero,.football-pitch,.art-row span,.pitch-player.missing .shirt{animation:none}}
+
+/* Risultati e serie */
+.streak-stats{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:12px 0;border:1px solid #465574;border-radius:14px;background:#1a2941;color:#f5ce61}
+.streak-stats span{color:#bdcce1;font-size:.85rem}
+.result-banner{display:flex;align-items:center;gap:16px;padding:18px;margin:14px 0;border:1px solid var(--result-color);border-radius:18px;background:linear-gradient(120deg,var(--result-bg),#152238);animation:result-in .38s cubic-bezier(.2,.8,.2,1) both}
+.result-win{--result-color:#49d79a;--result-bg:#124b3b}.result-loss{--result-color:#f47d82;--result-bg:#582732}
+.result-mark{display:grid;place-items:center;flex:none;width:52px;height:52px;border:2px solid var(--result-color);border-radius:50%;font-size:2rem;font-weight:900;color:var(--result-color);animation:result-mark .48s .08s both}
+.result-kicker{display:block;color:var(--result-color);font-size:.68rem;font-weight:800;letter-spacing:.14em}.result-banner strong{display:block;font-size:clamp(1.25rem,3vw,1.8rem);color:#fff}.result-banner p{margin:3px 0 0;color:#d4e1ed}
+@keyframes result-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes result-mark{from{opacity:0;transform:scale(.55)}70%{transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.result-banner,.result-mark{animation:none}}
+.result-neutral{--result-color:#a9c8ee;--result-bg:#243d5c}

@@ -2,19 +2,21 @@
 
 ## Indovina la formazione
 
-Archivio di 15 finali maschili di Mondiali, Europei e Champions League.
-Ogni round mostra gli undici titolari su un campo. Cinque maglie sono da
-scoprire con lettere o con il nome completo. Dopo sei errori per maglia
-si passa al tentativo successivo. Ogni nome trovato vale un punto.
-In 1 vs 1 il tempo è di 180 secondi per round e la fase termina quando
-entrambi hanno completato i tentativi. Le fonti delle formazioni sono
-indicate in finals-data.js.
+58 finali maschili di Mondiali, Europei e Champions League, con 116
+formazioni. Cinque titolari mancanti si trovano con l’impiccato.
+Le formazioni aggiuntive sono ricavate dalle tabelle delle pagine
+Wikipedia indicate in finals-data.js, disponibili sotto CC BY-SA 4.0.
+Le fonti OpenFootball e UEFA delle altre finali sono indicate nello
+stesso file. La disposizione per ruolo è adattata per il campo del gioco.
 
 ## Valore di mercato
 
-Confronto a catena dei picchi di valutazione in carriera in peaks.js.
-I valori sono una selezione di valutazioni storiche Transfermarkt, non
-prezzi di trasferimento. Ogni scheda collega alla pagina storica del
-giocatore. Sono dati curati manualmente e non sincronizzati in tempo reale.
-Le immagini provengono da Wikimedia Commons e le relative attribuzioni
-sono disponibili sulle schede. Si può giocare in singolo o 1 vs 1.
+60 giocatori con i massimi storici in euro. Dati da
+[dcaribou/transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets)
+(CC0), snapshot di giugno 2026. Le schede collegano allo storico Transfermarkt.
+Le fotografie sono da Wikimedia Commons. Autore, pagina originale e licenza
+sono riportati nelle schede. I valori non sono sincronizzati in tempo reale.
+
+In singolo la serie prosegue fino al primo errore. Il record è salvato
+nel browser. In 1 vs 1 il vincitore è chi ottiene la serie più lunga
+nei round selezionati.

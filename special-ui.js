@@ -20,13 +20,13 @@
   const intro=el("div",undefined,"special-hero-copy");
   intro.append(el("span",k==="formation"?"MATCH DAY · ARCHIVIO FINALI":"CAREER PEAK · MERCATO","special-kicker"),
    el("h3",k==="formation"?"Scendi in campo":"Chi ha raggiunto il picco più alto?"),
-   el("p",k==="formation"?"Completa gli undici titolari delle grandi finali. Clicca sulle maglie vuote e trova i nomi con l’impiccato.":"Confronta le valutazioni massime in carriera. Scegli più o meno e continua finché indovini."));
+   el("p",k==="formation"?"Completa gli undici titolari delle grandi finali. Clicca sulle maglie vuote e trova i nomi con l’impiccato.":"Confronta i picchi di carriera e costruisci la serie più lunga. Una risposta sbagliata chiude la sfida in singolo."));
   hero.append(intro,art);body.append(hero);
   const settings=el("div",undefined,"special-settings");settings.append(el("h3","Prepara la partita"));
   const [competitionWrap,competition]=field("Competizione",[["all","Tutte"],["Mondiale","Mondiale"],["Europeo","Europeo"],["Champions League","Champions League"]]);
-  const [countWrap,count]=field("Round online",[["5","5"],["10","10"]]);
+  const [countWrap,count]=field("Round online",[["5","5"],["10","10"],["20","20"]]);
   const [nameWrap,name]=fieldName();settings.append(nameWrap);
-  if(k==="formation")settings.append(competitionWrap);else settings.append(countWrap,el("p","I valori sono i massimi storici riportati da Transfermarkt nell’archivio del gioco.","special-note"));
+  if(k==="formation")settings.append(competitionWrap);else settings.append(countWrap,el("p","In singolo la serie è infinita. In 1 vs 1 vince la serie più lunga. Picchi storici dell’archivio selezionato.","special-note"));
   body.append(settings);
   const error=el("p","","special-note");error.setAttribute("role","status");
   const config=()=>({mode:k,competition:k==="formation"?competition.value:"all",count:k==="formation"?5:Number(count.value),name:name.value.trim()||"Giocatore"});
@@ -41,6 +41,7 @@
  async function solo(c,error){
   const gen=generation;error.textContent="Preparazione…";
   try{
+   if(kind==="market"){startMarketSolo();return}
    let rounds,dataMode="historical";
    if(kind==="formation")rounds=G.formation(c.count,c.competition);
    else{
@@ -63,7 +64,7 @@
  function status(msg){let s=body.querySelector(".special-status");if(!s){s=el("p","","special-status");body.append(s)}s.textContent=msg}
  function header(round,total,score,dataMode){
   const line=el("div",undefined,"special-head");line.append(el("strong","Round "+(round+1)+" / "+total),el("strong",score+" pt"));body.append(line);
-  if(kind==="market")body.append(el("p","Picchi di carriera · archivio Transfermarkt","special-note"));
+  if(kind==="market")body.append(el("p","Picchi di carriera · archivio Transfermarkt","special-note"),link("Dati storici · aggiornamento giugno 2026","https://github.com/dcaribou/transfermarkt-datasets"));
   
  }
  function drawQuestion(q,submit){
@@ -91,6 +92,31 @@
  }
 
  const money=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+ const bestKey="footquiz-market-streak-best";
+ function bestSaved(){try{return Math.max(0,Number(localStorage.getItem(bestKey))||0)}catch{return 0}}
+ function saveBest(n){try{localStorage.setItem(bestKey,String(Math.max(n,bestSaved())))}catch{}}
+ function resultBanner(ok,title,detail){
+  const box=el("div",undefined,"result-banner "+(ok===null?"result-neutral":ok?"result-win":"result-loss"));box.setAttribute("role","status");
+  const mark=el("span",ok===null?"•":ok?"✓":"×","result-mark");mark.setAttribute("aria-hidden","true");
+  const copy=el("div");copy.append(el("small",ok===null?"ESITO ROUND":ok?"RISPOSTA CORRETTA":"RISPOSTA ERRATA","result-kicker"),el("strong",title),el("p",detail));
+  box.append(mark,copy);return box;
+ }
+ function startMarketSolo(){
+  const first=G.market(1)[0];local={current:first,streak:0,best:bestSaved(),recent:[first.left.name,first.right.name]};renderMarketSolo();
+ }
+ function renderMarketSolo(){
+  const s=local,r=s.current;body.replaceChildren();
+  const stats=el("div",undefined,"streak-stats");stats.append(el("strong","🔥 Serie "+s.streak),el("span","Record personale "+s.best));body.append(stats);
+  drawQuestion(G.publicRound(r),answer=>{
+   const result=G.grade(r,answer);if(result.points){s.streak++;s.best=Math.max(s.best,s.streak);saveBest(s.best)}
+   body.replaceChildren();body.append(resultBanner(!!result.points,result.points?"Serie a "+s.streak:"Serie terminata",result.points?"Continua per superare il tuo record.":"Hai raggiunto una serie di "+s.streak+". Record personale "+s.best+"."));
+   feedback(r,result);
+   if(result.points)body.append(button("Prossimo confronto →",()=>{
+    s.current=G.marketNext(r.right,s.recent);s.recent=[...s.recent,s.current.right.name].slice(-6);renderMarketSolo();
+   },"primary"));
+   else body.append(button("Riprova il record",startMarketSolo,"primary"));
+  });
+ }
  function feedback(r,result){
   body.append(el("h3","Risultato del round"));
   if(r.kind==="formation"){
@@ -103,7 +129,7 @@
  function renderLocal(){
   const s=local,r=s.rounds[s.round];body.replaceChildren();header(s.round,s.rounds.length,s.score,s.dataMode);
   const q=G.publicRound(r);if(r.kind==="formation")q.solutions=r.lineup;drawQuestion(q,a=>{
-   const result=G.grade(r,a);s.score+=result.points;body.replaceChildren();header(s.round,s.rounds.length,s.score,s.dataMode);feedback(r,result);
+   const result=G.grade(r,a);s.score+=result.points;body.replaceChildren();header(s.round,s.rounds.length,s.score,s.dataMode);body.append(resultBanner(result.points===5?true:result.points===0?false:null,result.points===5?"Formazione perfetta":"Round concluso","Titolari trovati: "+result.points+" / 5"));feedback(r,result);
    const end=s.round===s.rounds.length-1||(kind==="market"&&!result.points);
    body.append(button(end?"Vedi risultato":"Prossimo round →",()=>{if(end){body.replaceChildren(el("h3","Partita conclusa"),el("p","Punteggio: "+s.score),button("Rigioca",()=>setup(kind),"primary"));local=null}else{s.round++;renderLocal()}},"primary"));
   });
@@ -112,14 +138,15 @@
   const key=s.phase+":"+s.round;if(key===renderKey)return;clearInterval(clock);renderKey=key;lastState=s;body.replaceChildren();
   if(s.phase==="wait"){body.append(el("h3","Codice stanza: "+s.code),el("p","In attesa dell’avversario…"));return}
   if(s.phase==="end"){
-   const mine=s.players[s.you].score,other=s.players[1-s.you].score;
+   const me=s.players[s.you],them=s.players[1-s.you];const mine=kind==="market"?me.best:me.score,other=kind==="market"?them.best:them.score;
    if(mine>0&&mine>=other&&typeof FootProfile!=="undefined")FootProfile.award("special-"+s.id);
-   body.append(el("h3",mine===other?"Pareggio":mine>other?"Hai vinto!":"Partita conclusa"),el("p",s.players.map(p=>p.name+" · "+p.score+" pt").join("  |  ")),button("Torna alle modalità",()=>setup(kind),"primary"));
+   body.append(resultBanner(mine===other?null:mine>other,mine===other?"Pareggio":mine>other?"Hai vinto!":"Partita conclusa",kind==="market"?"Migliore serie · "+mine:"Punteggio · "+mine),el("p",s.players.map(p=>p.name+" · "+p.score+" pt").join("  |  ")),button("Torna alle modalità",()=>setup(kind),"primary"));
    clearInterval(poll);clearInterval(clock);session=null;return;
   }
   header(s.round,s.total,s.players[s.you].score,s.dataMode);
   body.append(el("p",s.players.map(p=>p.name+" · "+p.score+" pt").join("  |  ")));
-  if(s.phase==="reveal"){feedback(s.solution.round,s.solution.results[s.you]);body.append(el("p","Prossimo round tra poco…"));return}
+  if(s.phase==="reveal"){const result=s.solution.results[s.you];body.append(resultBanner(kind==="market"?!!result.points:result.points===5?true:result.points===0?false:null,kind==="market"?(result.points?"Serie a "+s.players[s.you].streak:"Serie interrotta"):"Round concluso",kind==="market"?"Record di partita "+s.players[s.you].best:"Titolari trovati: "+result.points+" / 5"));feedback(s.solution.round,result);body.append(el("p","Prossimo round tra poco…"));return}
+  if(kind==="market")body.append(el("p","Serie "+s.players[s.you].streak+" · Record "+s.players[s.you].best,"streak-stats"));
   const timer=el("p","","special-clock");body.append(timer);
   const offset=s.now-Date.now();clearInterval(clock);const tick=()=>{timer.textContent="Tempo: "+Math.max(0,Math.ceil((s.deadline-Date.now()-offset)/1000))+" s"};tick();clock=setInterval(tick,200);
   drawQuestion(s.question,async a=>{

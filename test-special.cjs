@@ -15,6 +15,7 @@ for(const comp of ["all","Mondiale","Europeo","Champions League"]){
 const h=H.create(["Kylian Mbappé"]);assert(!H.view(h)[0].name);H.guess(h,0,"name","Kylian Mbappe");assert(H.done(h));assert.equal(H.answers(h)[0],"Kylian Mbappé");
 const lost=H.create(["Messi"]);for(const c of "ABCDFG")H.guess(lost,0,"letter",c);assert.equal(lost[0].status,"lost");assert.equal(H.answers(lost)[0],"");
 for(const r of G.market(10)){const q=G.publicRound(r);assert(!("value" in q.right));assert(!("peakSource" in q.right));assert.equal(G.grade(r,r.answer).points,1)}
+let previous=peaks[0];for(let i=0;i<100;i++){const r=G.marketNext(previous);assert.notEqual(r.left.value,r.right.value);assert.equal(r.left.name,previous.name);assert.equal(G.grade(r,r.answer).points,1);previous=r.right}
 const child=spawn(process.execPath,["server.js"],{env:{...process.env,PORT:"39157"}});
 const timeout=setTimeout(()=>{child.kill();process.exitCode=1;console.error("Timeout")},15000);
 child.stdout.once("data",async()=>{
