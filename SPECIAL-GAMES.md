@@ -1,23 +1,20 @@
-# Modalità speciali FootQuiz
+# Modalità speciali
 
 ## Indovina la formazione
 
-15 finali, 30 formazioni titolari. Cinque round, quattro nomi mancanti
-per round. Ogni nome corretto vale un punto, in qualsiasi ordine.
-Le fonti OpenFootball e UEFA sono indicate nelle singole finali in
-finals-data.js. Si può giocare in singolo o creare una stanza online.
+Archivio di 15 finali maschili di Mondiali, Europei e Champions League.
+Ogni round mostra gli undici titolari su un campo. Cinque maglie sono da
+scoprire con lettere o con il nome completo. Dopo sei errori per maglia
+si passa al tentativo successivo. Ogni nome trovato vale un punto.
+In 1 vs 1 il tempo è di 180 secondi per round e la fase termina quando
+entrambi hanno completato i tentativi. Le fonti delle formazioni sono
+indicate in finals-data.js.
 
 ## Valore di mercato
 
-La modalità storica utilizza valori registrati al trasferimento dal dataset
-di Tiago Cumetti (CC BY 4.0, https://doi.org/10.5281/zenodo.17921143).
-Gli anni possono differire tra giocatori. Le fotografie sono miniature
-Wikimedia Commons. Autore, pagina originale e licenza sono riportati
-in market-snapshot.js e collegati dalle schede.
-
-Per usare valori aggiornati dal servizio Sportmonks, configura sul server
-la variabile SPORTMONKS_TOKEN con un token abilitato a sETV. L’accesso
-può richiedere un piano a pagamento. I valori sono stime secondo la
-frequenza di aggiornamento del fornitore. In assenza di accesso o in caso
-di errore viene mostrata la modalità storica, con relativa indicazione.
-Non pubblicare il token nel repository.
+Confronto a catena dei picchi di valutazione in carriera in peaks.js.
+I valori sono una selezione di valutazioni storiche Transfermarkt, non
+prezzi di trasferimento. Ogni scheda collega alla pagina storica del
+giocatore. Sono dati curati manualmente e non sincronizzati in tempo reale.
+Le immagini provengono da Wikimedia Commons e le relative attribuzioni
+sono disponibili sulle schede. Si può giocare in singolo o 1 vs 1.

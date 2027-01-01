@@ -105,3 +105,41 @@ main{max-width:1320px}
 .lineup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.lineup-slot{background:#1b2a41;border:1px solid #344760;border-radius:10px;padding:9px;min-width:0}.lineup-slot small,.market-player small{display:block;color:#aabbd2}.lineup-slot strong{font-size:.9rem;overflow-wrap:anywhere}
 .market-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.market-player{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:1px solid #354969;border-radius:16px;background:#17243a;padding:12px;min-width:0}.market-player img{width:100%;height:160px;object-fit:contain;border-radius:10px;background:#0d1728}.market-player a,#specialBody>a{font-size:.75rem;color:#91c7ff;overflow-wrap:anywhere}
 @media(max-width:520px){.lineup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-player img{height:110px}.market-cards{gap:7px}}
+
+/* Match center */
+#specialDialog{width:min(850px,calc(100vw - 24px));max-width:850px;max-height:92vh;overflow:auto}
+.special-hero{position:relative;display:grid;grid-template-columns:1.35fr .8fr;align-items:center;gap:14px;min-height:180px;padding:24px;border:1px solid #38536b;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 90% 15%,#286c62 0,transparent 55%),linear-gradient(130deg,#142c40,#102038);animation:match-enter .35s ease both}
+.hero-market{background:radial-gradient(ellipse at 90% 15%,#644f28 0,transparent 55%),linear-gradient(130deg,#25334b,#131d31)}
+.special-hero-copy{z-index:1}.special-hero h3{font-size:clamp(1.4rem,3vw,2.1rem);margin:7px 0}.special-hero p{color:#d0dce8;margin:0;line-height:1.45}
+.special-kicker,.peak-label{font-size:.68rem;font-weight:800;letter-spacing:.13em;color:#f5ce61}
+.special-art{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.hero-pitch .special-art{height:145px;flex-direction:column;justify-content:space-evenly;border:2px solid #a6e9c2;border-radius:8px;background:repeating-linear-gradient(0deg,#23654c 0 23px,#2a7659 23px 46px);transform:perspective(400px) rotateX(16deg) rotate(-5deg)}
+.hero-pitch .special-art:after{content:"";position:absolute;inset:50% 0 auto;border-top:1px solid #b5ebc7}
+.art-row{display:flex;justify-content:space-evenly;width:100%;z-index:1}.art-row span{color:#ffe28b;font-size:12px;animation:player-glow 2.4s ease-in-out infinite alternate}
+.hero-market .special-art img{width:44%;height:130px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #ab9465;box-shadow:0 12px 25px #0005}
+.hero-market .special-art img:first-child{transform:rotate(-7deg)}.hero-market .special-art img:last-child{transform:rotate(7deg)}
+.special-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 8px;padding:16px;background:#172439;border:1px solid #30445e;border-radius:15px}
+.special-settings h3,.special-settings p{grid-column:1/-1;margin:0}.special-join{padding:12px 0}.special-join summary{cursor:pointer;color:#a9cbef}.special-join input{margin:8px 0}
+.football-pitch{position:relative;display:flex;flex-direction:column;justify-content:space-around;min-height:420px;padding:22px 10px;border:3px solid #95d7ac;border-radius:18px;background:repeating-linear-gradient(0deg,#185c43 0 54px,#206d4e 54px 108px);overflow:hidden;animation:match-enter .4s ease both}
+.football-pitch:before{content:"";position:absolute;inset:10px;border:1px solid #c1e7cc88;border-radius:3px;pointer-events:none}
+.football-pitch:after{content:"";position:absolute;top:50%;left:10px;right:10px;border-top:1px solid #c1e7cc88;pointer-events:none}
+.pitch-line{display:flex;justify-content:space-evenly;align-items:center;gap:4px;position:relative;z-index:1}
+.pitch-player{background:none;border:0;color:white;display:flex;flex-direction:column;align-items:center;gap:4px;width:19%;max-width:128px;padding:3px;cursor:pointer;min-width:0}
+.pitch-player:disabled{opacity:1;cursor:default}
+.shirt{width:39px;height:36px;display:grid;place-items:center;clip-path:polygon(25% 0,38% 8%,62% 8%,75% 0,100% 24%,85% 43%,76% 34%,76% 100%,24% 100%,24% 34%,15% 43%,0 24%);background:linear-gradient(145deg,#f3f6ff,#9db7d2);color:#16314a;font-weight:900;font-size:.8rem}
+.pitch-player.missing .shirt{background:linear-gradient(145deg,#ffdf71,#ed9b24);color:#382600;animation:player-glow 1.8s ease-in-out infinite alternate}
+.pitch-player.selected .shirt{background:#fff28a}.shirt-name{font-size:clamp(.65rem,1.8vw,.86rem);line-height:1.15;background:#102d29d9;padding:4px 6px;border-radius:6px;overflow-wrap:anywhere;max-width:100%}
+.pitch-player.missing:hover .shirt-name,.pitch-player.selected .shirt-name{outline:2px solid #ffdc72}
+.hang-panel{margin:14px 0;padding:16px;border:1px solid #344d68;border-radius:15px;background:#15243a}
+.hang-panel h4,.hang-panel p{margin:5px 0}.hang-progress{font-size:.8rem;color:#f5ce61;font-weight:700}
+.hang-word{white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:.18em;font:700 clamp(1rem,3vw,1.5rem) monospace;color:#f5ce61;padding:10px 0}
+.hang-keyboard{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
+.hang-key{border:1px solid #43617d;background:#213753;color:#e8f4ff;border-radius:6px;padding:7px 0;cursor:pointer;font-weight:700}
+.hang-key:disabled{opacity:.35}.hang-form{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.hang-form input{flex:1;min-width:130px}
+.peak-cards .market-player{position:relative;overflow:hidden;background:linear-gradient(160deg,#243953,#152238)}
+.peak-cards .market-player img{height:clamp(110px,22vw,220px);object-fit:contain}
+.peak-cards .market-player b{font-size:clamp(1rem,3vw,1.55rem);color:#f5ce61}.peak-hidden{letter-spacing:.12em}
+@keyframes match-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes player-glow{from{filter:brightness(.9)}to{filter:brightness(1.18)}}
+@media(max-width:520px){.special-hero{grid-template-columns:1fr;padding:16px}.special-art{max-height:100px}.hero-market .special-art img{height:90px}.special-settings{grid-template-columns:1fr}.football-pitch{min-height:350px;padding:15px 3px}.shirt{width:29px;height:28px}.hang-keyboard{grid-template-columns:repeat(9,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.special-hero,.football-pitch,.art-row span,.pitch-player.missing .shirt{animation:none}}

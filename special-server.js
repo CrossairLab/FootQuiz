@@ -1,4 +1,5 @@
 const crypto=require("node:crypto"),game=require("./special-games.js"),{marketData}=require("./special-market.js");
+const hang=require("./hangman.js");
 const rooms=new Map(),duration=30000,reveal=4000;
 const token=()=>crypto.randomBytes(16).toString("hex");
 function advance(r){
@@ -8,20 +9,23 @@ function advance(r){
   for(const p of r.players){p.result=game.grade(r.rounds[r.round],p.answer);p.score+=p.result.points}
  }else if(r.phase==="reveal"&&now>=r.deadline){
   if(r.round===r.rounds.length-1){r.phase="end";r.deadline=0}
-  else {r.round++;r.phase="play";r.deadline=now+duration;for(const p of r.players){p.answer=null;p.result=null}}
+  else {r.round++;r.phase="play";r.deadline=now+(r.mode==="formation"?180000:duration);for(const p of r.players){p.answer=null;p.result=null}}
  }
 }
 function view(r,p){
  advance(r);
  const current=r.rounds[r.round];
+ if(r.phase==="play"&&r.mode==="formation"&&p.hangRound!==r.round){p.hangRound=r.round;p.hang=hang.create(current.missing.map(i=>current.lineup[i]))}
+ const question=r.phase==="play"?game.publicRound(current):null;
+ if(question&&r.mode==="formation")question.hang=hang.view(p.hang);
  return {id:r.id,code:r.code,phase:r.phase,round:r.round,total:r.rounds.length,deadline:r.deadline,now:Date.now(),you:p.id,mode:r.mode,dataMode:r.dataMode,
-  question:r.phase==="play"?game.publicRound(current):null,
+  question,
   solution:r.phase==="reveal"||r.phase==="end"?{round:current,results:r.players.map(x=>x.result)}:null,
   players:r.players.map(x=>({name:x.name,score:x.score})),answered:p.answer!==null};
 }
 function valid(q,a){
  if(q.kind==="market")return a==="higher"||a==="lower";
- return Array.isArray(a)&&(a.length===0||a.length===q.missing.length&&a.every(n=>q.options.includes(n))&&new Set(a).size===a.length);
+ return Array.isArray(a)&&a.length===q.missing.length&&a.every(n=>typeof n==="string"&&n.length<=100);
 }
 async function handle(req,res){
  const send=(status,obj)=>{res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});res.end(JSON.stringify(obj))};
@@ -46,12 +50,17 @@ async function handle(req,res){
     if(r.players[0].name.toLowerCase()===name.toLowerCase()){send(400,{error:"Scegli un nome diverso."});return}
    }
    const p={id:r.players.length,token:token(),name,score:0,answer:null,result:null};r.players.push(p);
-   if(r.players.length===2){r.phase="play";r.deadline=Date.now()+duration}
+   if(r.players.length===2){r.phase="play";r.deadline=Date.now()+(r.mode==="formation"?180000:duration)}
    send(200,{token:p.token,state:view(r,p)});return;
   }
   const r=rooms.get(String(d.code||"").toUpperCase()),p=r?.players.find(p=>p.token===d.token);
   if(!p){send(400,{error:"Stanza non disponibile."});return}
   advance(r);
+  if(d.action==="guess"&&r.mode==="formation"&&r.phase==="play"&&p.answer===null&&d.round===r.round){
+   if(p.hangRound!==r.round){p.hangRound=r.round;p.hang=hang.create(r.rounds[r.round].missing.map(i=>r.rounds[r.round].lineup[i]))}
+   if(Number.isInteger(d.index)&&d.index>=0&&d.index<p.hang.length)hang.guess(p.hang,d.index,d.kind,String(d.value||"").slice(0,100));
+   if(hang.done(p.hang))p.answer=hang.answers(p.hang);
+  }
   if(d.action==="answer"&&r.phase==="play"&&p.answer===null&&d.round===r.round&&valid(r.rounds[r.round],d.answer))p.answer=d.answer;
   if(d.action==="leave"){rooms.delete(r.code);send(200,{ok:true});return}
   send(200,{state:view(r,p)});

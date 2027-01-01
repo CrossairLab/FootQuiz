@@ -10,19 +10,33 @@
  function field(label,values){const wrap=el("div"),l=el("label",label),s=el("select");for(const [v,t] of values){const o=el("option",t);o.value=v;s.append(o)}l.append(s);wrap.append(l);return [wrap,s]}
  function setup(k){
   clear();kind=k;$("specialTitle").textContent=k==="formation"?"Indovina la formazione":"Valore di mercato";body.replaceChildren();
-  body.append(el("p",k==="formation"?"Completa i quattro titolari mancanti nelle finali storiche.":"Confronta due giocatori e scegli se il secondo vale di più o di meno."));
+  const hero=el("div",undefined,"special-hero "+(k==="formation"?"hero-pitch":"hero-market"));
+  const art=el("div",undefined,"special-art");art.setAttribute("aria-hidden","true");
+  if(k==="formation"){
+   for(const count of [3,4,3,1]){const row=el("div",undefined,"art-row");for(let i=0;i<count;i++)row.append(el("span","●"));art.append(row)}
+  }else{
+   for(const p of [FootPeaks[0],FootPeaks[2]]){const img=el("img");img.src=p.image;img.alt="";art.append(img)}
+  }
+  const intro=el("div",undefined,"special-hero-copy");
+  intro.append(el("span",k==="formation"?"MATCH DAY · ARCHIVIO FINALI":"CAREER PEAK · MERCATO","special-kicker"),
+   el("h3",k==="formation"?"Scendi in campo":"Chi ha raggiunto il picco più alto?"),
+   el("p",k==="formation"?"Completa gli undici titolari delle grandi finali. Clicca sulle maglie vuote e trova i nomi con l’impiccato.":"Confronta le valutazioni massime in carriera. Scegli più o meno e continua finché indovini."));
+  hero.append(intro,art);body.append(hero);
+  const settings=el("div",undefined,"special-settings");settings.append(el("h3","Prepara la partita"));
   const [competitionWrap,competition]=field("Competizione",[["all","Tutte"],["Mondiale","Mondiale"],["Europeo","Europeo"],["Champions League","Champions League"]]);
-  const [countWrap,count]=field("Round",[["5","5"],["10","10"]]);if(k==="formation")count.value="5";
-  const [nameWrap,name]=fieldName();
-  const [codeWrap,code]=fieldName("Codice stanza","ABC123");
-  body.append(nameWrap);if(k==="formation")body.append(competitionWrap);else body.append(el("p","Senza un servizio dati configurato si usano stime storiche con anno indicato.","special-note"));
-  if(k==="market")body.append(countWrap);
+  const [countWrap,count]=field("Round online",[["5","5"],["10","10"]]);
+  const [nameWrap,name]=fieldName();settings.append(nameWrap);
+  if(k==="formation")settings.append(competitionWrap);else settings.append(countWrap,el("p","I valori sono i massimi storici riportati da Transfermarkt nell’archivio del gioco.","special-note"));
+  body.append(settings);
   const error=el("p","","special-note");error.setAttribute("role","status");
   const config=()=>({mode:k,competition:k==="formation"?competition.value:"all",count:k==="formation"?5:Number(count.value),name:name.value.trim()||"Giocatore"});
   const actions=el("div",undefined,"special-actions");
-  actions.append(button("Single player",()=>solo(config(),error),"primary"),button("Crea stanza online",()=>online({action:"create",...config()},error)));
-  body.append(actions,codeWrap,button("Entra nella stanza",()=>online({action:"join",...config(),code:code.value.trim().toUpperCase()},error)),error);
+  actions.append(button("▶ Gioca da solo",()=>solo(config(),error),"primary"),button("Crea stanza 1 vs 1",()=>online({action:"create",...config()},error)));
+  const join=el("details",undefined,"special-join");join.append(el("summary","Hai un codice stanza?"));
+  const [codeWrap,code]=fieldName("Codice stanza","ABC123");join.append(codeWrap,button("Entra nella stanza",()=>online({action:"join",...config(),code:code.value.trim().toUpperCase()},error),"primary"));
+  body.append(actions,join,error);
  }
+
  function fieldName(label="Il tuo nome",placeholder="Giocatore"){const wrap=el("div"),l=el("label",label),i=el("input");i.placeholder=placeholder;i.maxLength=24;if(label==="Il tuo nome"&&typeof FootProfile!=="undefined"&&FootProfile.name!=="Giocatore")i.value=FootProfile.name;l.append(i);wrap.append(l);return [wrap,i]}
  async function solo(c,error){
   const gen=generation;error.textContent="Preparazione…";
@@ -30,7 +44,7 @@
    let rounds,dataMode="historical";
    if(kind==="formation")rounds=G.formation(c.count,c.competition);
    else{
-    let data={mode:"historical",players:FootMarketSnapshot};
+    let data={mode:"historical",players:FootPeaks};
     try{if(location.protocol!=="file:")data=await call({action:"market"})}catch{}
     dataMode=data.mode;rounds=G.market(c.count,data.players);
    }
@@ -49,58 +63,53 @@
  function status(msg){let s=body.querySelector(".special-status");if(!s){s=el("p","","special-status");body.append(s)}s.textContent=msg}
  function header(round,total,score,dataMode){
   const line=el("div",undefined,"special-head");line.append(el("strong","Round "+(round+1)+" / "+total),el("strong",score+" pt"));body.append(line);
-  if(kind==="market")body.append(el("p",dataMode==="live"?"Valutazioni Sportmonks · aggiornamento secondo la fonte":"Modalità storica · valori al trasferimento, anni diversi","special-note"));
-  if(kind==="market"&&dataMode!=="live")body.append(link("Fonte valori storici · Tiago Cumetti, CC BY 4.0","https://doi.org/10.5281/zenodo.17921143"));
+  if(kind==="market")body.append(el("p","Picchi di carriera · archivio Transfermarkt","special-note"));
+  
  }
  function drawQuestion(q,submit){
   if(q.kind==="formation"){
-   body.append(el("h3",q.title),el("p","Seleziona i quattro titolari mancanti in qualsiasi ordine · "+q.team));
-   const grid=el("div",undefined,"lineup-grid"),selects=[];
-   q.lineup.forEach((name,i)=>{
-    const cell=el("div",undefined,"lineup-slot");cell.append(el("small","Titolare "+(i+1)));
-    if(name)cell.append(el("strong",name));
-    else{
-     const s=el("select");s.setAttribute("aria-label","Titolare "+(i+1));const blank=el("option","Scegli…");blank.value="";s.append(blank);
-     for(const n of q.options){const o=el("option",n);o.value=n;s.append(o)}selects.push(s);cell.append(s);
-    }grid.append(cell);
-   });
-   body.append(grid);
-   const confirm=button("Conferma formazione",()=>submit(selects.map(s=>s.value)),"primary");confirm.disabled=true;
-   selects.forEach(s=>s.onchange=()=>{const v=selects.map(x=>x.value);confirm.disabled=v.some(x=>!x)||new Set(v).size!==v.length});body.append(confirm,button("Passa",()=>submit([])));
+   const remoteGuess=session?async(index,kind,value)=>{
+    const d=await call({action:"guess",...session,round:lastState.round,index,kind,value});
+    if(d.state.phase!=="play"){renderOnline(d.state);return null}
+    return d.state.question.hang;
+   }:null;
+   FootPitchUI.draw(q,body,submit,remoteGuess);
   }else{
-   const cards=el("div",undefined,"market-cards");
+   const cards=el("div",undefined,"market-cards peak-cards");
    for(const [i,p] of [q.left,q.right].entries()){
-    const card=el("div",undefined,"market-player"),img=el("img");img.src=p.image;img.alt=p.name;img.loading="lazy";card.append(img,el("strong",p.name));
-    if(i===0)card.append(el("b",money(p.value)),el("small",p.year?"Riferimento "+p.year:""));
-    if(p.source)card.append(link((p.artist||"Fonte")+" · "+(p.license||"Fonte dati"),p.source));
+    const card=el("div",undefined,"market-player"),img=el("img");img.src=p.image;img.alt=p.name;
+    card.append(el("small",i===0?"PICCO NOTO":"DA INDOVINARE","peak-label"),img,el("strong",p.name));
+    if(i===0)card.append(el("b",money(p.value)),link("Fonte del picco",p.peakSource));
+    else card.append(el("b","? €","peak-hidden"));
+    if(p.source)card.append(link((p.artist||"Fonte")+" · "+(p.license||"Immagine"),p.source));
     if(p.licenseUrl)card.append(link("Licenza immagine",p.licenseUrl));
     cards.append(card);
    }
-   body.append(cards,el("h3","Il secondo giocatore vale…"));
-   const actions=el("div",undefined,"special-actions");actions.append(button("Di più ↑",()=>submit("higher"),"primary"),button("Di meno ↓",()=>submit("lower")));body.append(actions);
+   body.append(cards,el("h3","Il secondo giocatore ha raggiunto un valore…"));
+   const actions=el("div",undefined,"special-actions");actions.append(button("Più alto ↑",()=>submit("higher"),"primary"),button("Più basso ↓",()=>submit("lower")));body.append(actions);
   }
  }
+
  const money=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
  function feedback(r,result){
   body.append(el("h3","Risultato del round"));
   if(r.kind==="formation"){
    body.append(el("p",r.title+" · "+r.team));
-   const list=el("ul");r.lineup.forEach(n=>list.append(el("li",n)));body.append(list,link("Fonte formazione",r.source),el("p","Titolari indovinati: "+result.points+" / 4"));
+   const list=el("ul");r.lineup.forEach(n=>list.append(el("li",n)));body.append(list,link("Fonte formazione",r.source),el("p","Titolari indovinati: "+result.points+" / 5"));
   }else{
-   body.append(el("p",r.right.name+" · "+money(r.right.value)+" ("+r.right.year+")"),el("p",r.answer==="higher"?"Vale di più.":"Vale di meno."),el("p",result.points?"Risposta corretta!":"Risposta errata."));
+   body.append(el("p",r.right.name+" · "+money(r.right.value)),el("p",r.answer==="higher"?"Picco più alto.":"Picco più basso."),link("Fonte del picco",r.right.peakSource),el("p",result.points?"Risposta corretta!":"Risposta errata."));
   }
  }
  function renderLocal(){
   const s=local,r=s.rounds[s.round];body.replaceChildren();header(s.round,s.rounds.length,s.score,s.dataMode);
-  const q=G.publicRound(r);drawQuestion(q,a=>{
+  const q=G.publicRound(r);if(r.kind==="formation")q.solutions=r.lineup;drawQuestion(q,a=>{
    const result=G.grade(r,a);s.score+=result.points;body.replaceChildren();header(s.round,s.rounds.length,s.score,s.dataMode);feedback(r,result);
    const end=s.round===s.rounds.length-1||(kind==="market"&&!result.points);
    body.append(button(end?"Vedi risultato":"Prossimo round →",()=>{if(end){body.replaceChildren(el("h3","Partita conclusa"),el("p","Punteggio: "+s.score),button("Rigioca",()=>setup(kind),"primary"));local=null}else{s.round++;renderLocal()}},"primary"));
   });
  }
  function renderOnline(s){
-  clearInterval(clock);
-  const key=s.phase+":"+s.round;if(key===renderKey)return;renderKey=key;lastState=s;body.replaceChildren();
+  const key=s.phase+":"+s.round;if(key===renderKey)return;clearInterval(clock);renderKey=key;lastState=s;body.replaceChildren();
   if(s.phase==="wait"){body.append(el("h3","Codice stanza: "+s.code),el("p","In attesa dell’avversario…"));return}
   if(s.phase==="end"){
    const mine=s.players[s.you].score,other=s.players[1-s.you].score;
