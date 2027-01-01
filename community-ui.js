@@ -5,8 +5,10 @@ const eventThemes={
   world:{name:"Storie dei Mondiali",pattern:/Mondial/i}
 };
 function eventQuestions(level,count=5){
-  const pool=questions.filter(q=>eventThemes[communityEvent].pattern.test(q.q));
-  return [...shuffle(pool.filter(q=>q.level===level)),...shuffle(pool.filter(q=>q.level!==level))].slice(0,count);
+  const pattern=eventThemes[communityEvent].pattern;
+  const focused=questions.filter(q=>q.level===level&&pattern.test(q.q));
+  const wider=FootQuizSettings.selectQuestions(questions,{level,theme:"all",rounds:count}).filter(q=>q.level===level&&!pattern.test(q.q));
+  return [...shuffle(focused),...shuffle(wider)].slice(0,count);
 }
 (()=>{
   const $=id=>document.getElementById(id),dialog=$("communityDialog"),content=$("communityContent");

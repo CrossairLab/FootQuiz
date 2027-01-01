@@ -809,8 +809,10 @@ function teamRounds(level,count=10,random=Math.random,theme="all"){
     scotland:new Set(["Rangers","Celtic","Aberdeen","Hearts","Hibernian","Dundee","Dundee United","Kilmarnock","Motherwell","St Mirren"])
   };
   const isEasy=t=>t.level==="easy"||familiar[t.country]?.has(t.name);
-  const selectedPool=level==="easy"?pool.filter(isEasy):pool;
-  const chosen=level==="easy"?shuffle(selectedPool).slice(0,count):[...shuffle(pool.filter(t=>t.level===level)),...shuffle(pool.filter(t=>t.level!==level))].slice(0,count);
+  const selectedPool=level==="easy"?pool.filter(isEasy):pool.filter(t=>t.level===level);
+  if(!selectedPool.length)return [];
+  let bag=shuffle(selectedPool),chosen=[];
+  while(chosen.length<count){if(!bag.length)bag=shuffle(selectedPool);chosen.push(bag.pop())}
   return chosen.map(t=>{
     let others=selectedPool.filter(x=>x.id!==t.id);
     let preferred=shuffle(others.filter(x=>x.country===t.country&&(level==="easy"?isEasy(x):x.level===level)));

@@ -11,10 +11,11 @@ const FootSpecial=(()=>{
  if(archive)for(const p of archive.players)if(p.marketValue>0&&!known.has(norm(p.name))){peaks.push({name:p.name,image:"player-silhouette.svg",value:p.marketValue,peakSource:"https://github.com/dcaribou/transfermarkt-datasets",year:null});known.add(norm(p.name))}
  function formation(count,competition="all",random=Math.random,level="normal"){
   let pool=finals.filter(f=>competition==="all"||f.competition===competition);
-  if(level==="easy")pool=pool.filter(f=>f.year>=1998);
+  if(level==="easy")pool=pool.filter(f=>f.year>=2010);
+  else if(level==="normal")pool=pool.filter(f=>f.year>=1998);
   const out=[];
   for(const f of shuffle(pool,random))for(const side of shuffle([0,1],random)){
-   const lineup=f.lineups[side],missing=shuffle(Array.from({length:11},(_,i)=>i),random).slice(0,5).sort((a,b)=>a-b);
+   const lineup=f.lineups[side],missingCount=level==="easy"?3:level==="hard"?7:5,missing=shuffle(Array.from({length:11},(_,i)=>i),random).slice(0,missingCount).sort((a,b)=>a-b);
    out.push({kind:"formation",title:f.competition+" "+f.year+" · "+f.teams.join(" – "),team:f.teams[side],lineup,missing,rows:f.rows?.[side]||pitch.rows(f.id,side),source:f.source});
    if(out.length>=count)return out;
   }return out;
@@ -27,7 +28,7 @@ const FootSpecial=(()=>{
    const right=pool.splice(index,1)[0];out.push({kind:"market",left,right,answer:right.value>left.value?"higher":"lower"});left=right;
   }return out;
  }
- function marketPlayers(level="normal"){return level==="easy"?peaks.filter(p=>easyMarketNames.has(norm(p.name))):peaks}
+ function marketPlayers(level="normal"){if(level==="easy")return peaks.filter(p=>easyMarketNames.has(norm(p.name)));if(level==="normal")return basePeaks;return peaks}
  function marketNext(left,recent=[],level="normal"){
   const pool=marketPlayers(level);
   let options=pool.filter(p=>p.name!==left.name&&p.value!==left.value&&!recent.includes(p.name));

@@ -35,7 +35,7 @@ const FootTransferQuiz=(()=>{
  }
  function select(theme,level,count,random=Math.random){
   init();
-  const levels=[level,...["easy","normal","hard"].filter(x=>x!==level)];
+  const levels=[level];
   const out=[],seen=new Set();
   for(const l of levels){
    const pool=buckets.get(theme+"|"+l)||[];

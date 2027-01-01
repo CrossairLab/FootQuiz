@@ -8,7 +8,7 @@ const FootCareerMystery=(()=>{
  const imageMap=new Map(portraits.map(p=>[norm(p.name),p.image]));
  const familiar=new Set(["Lionel Messi","Cristiano Ronaldo","Kylian Mbappé","Erling Haaland","Jude Bellingham","Vinícius Júnior","Mohamed Salah","Harry Kane","Robert Lewandowski","Kevin De Bruyne","Neymar","Luka Modrić","Karim Benzema","Antoine Griezmann","Jamal Musiala","Phil Foden","Bukayo Saka","Achraf Hakimi","Andrea Pirlo","Andrés Iniesta","Ángel Di María","Eden Hazard","Edinson Cavani","Francesco Totti","Gareth Bale","Gerard Piqué","Gianluigi Buffon","Gonzalo Higuaín","Julián Álvarez","Lamine Yamal","Lautaro Martínez","Paul Pogba","Paulo Dybala","Raheem Sterling","Sergio Agüero","Sergio Ramos","Toni Kroos","Wayne Rooney","Xavi","Zlatan Ibrahimović","Ronaldo Nazário","Ronaldinho","Thierry Henry","Zinedine Zidane","David Beckham","Didier Drogba"].map(norm));
  let poolCache=null;const eligibleCache=new Map();
- const levelPool=level=>level==="easy"?poolCache.filter(p=>familiar.has(norm(p.name))&&imageMap.has(norm(p.name))):poolCache;
+ const levelPool=level=>level==="easy"?poolCache.filter(p=>familiar.has(norm(p.name))&&imageMap.has(norm(p.name))):level==="normal"?poolCache.filter(p=>imageMap.has(norm(p.name))):poolCache;
  function pool(level="normal"){
   if(poolCache)return levelPool(level);
   const out=[],seen=new Set();
