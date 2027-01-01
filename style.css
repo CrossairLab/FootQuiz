@@ -270,3 +270,23 @@ header .music-toggle{display:inline-grid;place-items:center;flex:none;width:44px
 @media(max-width:560px){header .music-toggle{width:38px;height:38px;min-width:38px;font-size:17px}}
 .mystery-photo-credit{display:inline-block;margin-top:8px;color:#cbd8e8;font-size:.7rem;text-decoration:underline;text-underline-offset:2px}.mystery-photo-credit:hover{color:#fff}
 
+
+/* Mode cards: editorial player photography */
+.mode-grid>.mode,.mode-grid>.special-mode{isolation:isolate}
+.mode-grid>.mode::after,.mode-grid>.special-mode:not(.mystery-tile)::after{content:"";position:absolute;z-index:-1;top:0;right:0;width:58%;height:100%;opacity:.36;background-position:center 22%;background-size:cover;mask-image:linear-gradient(90deg,transparent 0%,#000 58%);pointer-events:none;transition:opacity .25s,transform .35s}
+.mode-grid>.mode:hover::after,.mode-grid>.special-mode:hover::after{opacity:.52;transform:scale(1.04)}
+.mode-grid>:nth-child(1)::after{background-image:url("portraits/lionel-messi.jpg")}
+.mode-grid>:nth-child(2)::after{background-image:url("portraits/cristiano-ronaldo.jpg")}
+.mode-grid>:nth-child(3)::after{background-image:url("portraits/kylian-mbapp.jpg")}
+.mode-grid>:nth-child(4)::after{background-image:url("portraits/jude-bellingham.jpg")}
+.mode-grid>:nth-child(5)::after{background-image:url("portraits/mohamed-salah.jpg")}
+.mode-grid>:nth-child(6)::after{background-image:url("portraits/erling-haaland.jpg")}
+.mode-grid>:nth-child(7)::after{background-image:url("portraits/kevin-de-bruyne.jpg")}
+.mode-grid>:nth-child(8)::after{background-image:url("portraits/neymar.jpg")}
+.mode-grid>.mode>* ,.mode-grid>.special-mode>*{position:relative;z-index:1}
+.mode-grid .mystery-tile{background:linear-gradient(90deg,#111a2b 34%,#111a2b88),#111a2b}
+.mode-grid .mystery-tile .mystery-tile-art{z-index:0;opacity:.72}
+.mode-grid .mode-icon{box-shadow:0 6px 20px #0005;backdrop-filter:blur(8px)}
+.mode-grid>.mode:focus-visible,.mode-grid>.special-mode:focus-visible{outline-offset:3px}
+@media(max-width:560px){.mode-grid>.mode::after,.mode-grid>.special-mode:not(.mystery-tile)::after{width:53%;opacity:.25}.mode-grid>.mode:hover::after,.mode-grid>.special-mode:hover::after{opacity:.38}}
+@media(prefers-reduced-motion:reduce){.mode-grid>.mode::after,.mode-grid>.special-mode::after{transition:none}}
