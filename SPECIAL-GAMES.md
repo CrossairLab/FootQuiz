@@ -20,3 +20,17 @@ sono riportati nelle schede. I valori non sono sincronizzati in tempo reale.
 In singolo la serie prosegue fino al primo errore. Il record è salvato
 nel browser. In 1 vs 1 il vincitore è chi ottiene la serie più lunga
 nei round selezionati.
+
+ 
+## FootTris
+
+Griglia 3 × 3. Ogni incrocio mostra due criteri e accetta un calciatore
+registrato in entrambi. Ogni nome si può usare una sola volta nella
+partita. Tre simboli in fila vincono. Il database associa club e
+nazionalità all’archivio delle carriere e delle finali FootQuiz, e include
+una selezione curata di calciatori e palmarès. La griglia cambia a ogni
+partita e richiede una combinazione di nove giocatori distinti.
+
+Si gioca contro il bot o in una stanza online. Il bot ha tre livelli e
+il giocatore che risponde fuori turno o sbaglia cede il turno. I turni
+scadono dopo 45 secondi.

@@ -155,3 +155,32 @@ main{max-width:1320px}
 @keyframes result-mark{from{opacity:0;transform:scale(.55)}70%{transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.result-banner,.result-mark{animation:none}}
 .result-neutral{--result-color:#a9c8ee;--result-bg:#243d5c}
+
+/* FootTris */
+#footTrisDialog{width:min(760px,calc(100vw - 20px));max-width:760px;max-height:92vh;overflow:auto}
+.tris-hero{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:16px;padding:22px;border:1px solid #42617a;border-radius:20px;background:radial-gradient(ellipse at 90% 15%,#216d62,transparent 58%),linear-gradient(130deg,#142c40,#102038);animation:match-enter .35s ease both}
+.tris-hero h3{font-size:clamp(1.3rem,3vw,2rem);margin:7px 0}.tris-hero p{color:#c6d6e5;margin:0;line-height:1.45}
+.tris-art{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;transform:rotate(-5deg)}
+.tris-art span{display:grid;place-items:center;aspect-ratio:1;border:1px solid #56847f;background:#153b3d;border-radius:7px;font-size:1.25rem;font-weight:900;color:#ffd36c}
+.tris-art span:nth-child(3n){color:#8fcbff}
+.tris-settings{margin:16px 0;padding:16px;border:1px solid #30445e;border-radius:15px;background:#172439}
+.tris-settings h4{margin:14px 0 8px}.tris-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tris-level{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:10px;border:1px solid #3b506b;background:#1a2c43;color:#e5eff9;border-radius:10px;cursor:pointer}
+.tris-level small{font-size:.72rem;color:#b5c6db}.tris-level.chosen{border-color:#f5ce61;background:#3a3528}
+.tris-head,.tris-players{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tris-head{justify-content:space-between;margin:16px 0}
+.tris-tag{padding:7px 10px;border:1px solid #3b506b;border-radius:30px;font-size:.85rem;color:#aabbd2}.tris-tag.active{border-color:#f5ce61;color:#f5ce61}
+.tris-clock{color:#f5ce61;font-variant-numeric:tabular-nums}
+.tris-grid{display:grid;grid-template-columns:minmax(65px,.8fr) repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+.tris-criterion,.tris-corner{display:grid;place-items:center;text-align:center;padding:8px 4px;overflow-wrap:anywhere;border-radius:9px;background:#21334b;color:#d4e4f4;font-size:clamp(.65rem,1.9vw,.9rem);font-weight:700}
+.tris-corner{color:#91a9c1;background:transparent;font-size:.65rem;letter-spacing:.08em}
+.tris-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;aspect-ratio:1.45;padding:5px;border:1px solid #3b526e;border-radius:12px;background:linear-gradient(145deg,#233a55,#17283e);color:#e8f4ff;cursor:pointer;min-width:0;transition:transform .15s,border-color .15s}
+.tris-cell:not(:disabled):hover{transform:translateY(-2px);border-color:#f5ce61}.tris-cell:disabled{opacity:1;cursor:default}
+.tris-cell strong{font-size:clamp(1.25rem,4vw,2.1rem);line-height:1}.tris-cell small{font-size:clamp(.62rem,1.6vw,.8rem);overflow-wrap:anywhere;text-align:center}
+.cell-X{background:#234e44;border-color:#49d79a;color:#83f0bd}.cell-O{background:#244465;border-color:#70b9fa;color:#a6d7ff}.cell-\# .tris-cell,.cell-\#{opacity:.55!important}
+.tris-panel:not(:empty){padding:14px;margin:12px 0;border:1px solid #38516d;background:#172439;border-radius:14px}
+.tris-panel h4{margin:0 0 8px}.tris-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tris-form label,.tris-suggest{width:100%}
+.tris-suggest{display:flex;gap:5px;flex-wrap:wrap}.tris-suggestion{padding:5px 9px;border:1px solid #425b77;border-radius:20px;background:#213753;color:#dcecff;cursor:pointer;font-size:.8rem}
+.tris-notice,.tris-turn{color:#b9cde3;font-size:.9rem}.tris-result{padding:12px;border:1px solid #49d79a;color:#85e9b9;border-radius:12px;margin:10px 0;animation:result-in .35s both;font-weight:800}
+@media(max-width:520px){.tris-hero{grid-template-columns:1fr 82px;padding:14px}.tris-art span{font-size:.8rem}.tris-grid{gap:4px;grid-template-columns:minmax(53px,.8fr) repeat(3,minmax(0,1fr))}.tris-cell{min-height:65px;aspect-ratio:auto}.tris-levels{grid-template-columns:1fr}.tris-level{flex-direction:row;align-items:center;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.tris-hero,.tris-result{animation:none}}
+.tris-correct{color:#7be4ae!important;animation:result-in .25s ease both}.tris-wrong{color:#ff9797!important;animation:result-in .25s ease both}
