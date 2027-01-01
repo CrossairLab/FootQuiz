@@ -265,3 +265,7 @@ main{max-width:1320px}
 @media(max-width:850px){.music-player{top:76px;right:12px;width:280px}}@media(max-width:560px){.music-player{top:70px;right:10px;width:min(260px,calc(100vw - 20px));padding:10px 11px}.music-art{width:34px;height:34px}.music-volume input{width:68px}}
 
 .music-toggle{width:34px;height:34px;font-size:18px}}
+/* Match the music shortcut to the header action buttons */
+header .music-toggle{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;padding:0;border:1px solid #35445c;border-radius:11px;background:#19243a;color:#f4f6fb;font-size:19px;line-height:1;transition:transform .18s,background .18s,border-color .18s}header .music-toggle:hover{transform:translateY(-1px);background:#23324c;border-color:#ffcf32;color:#ffcf32}
+.music-head{cursor:grab}.music-head:active{cursor:grabbing}
+@media(max-width:560px){header .music-toggle{width:38px;height:38px;min-width:38px;font-size:17px}}
