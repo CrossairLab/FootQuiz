@@ -79,6 +79,12 @@ const FootQuizSettings=(()=>{
    const a=club.players.map((n,i)=>[n,points(n,i)]);
    if(a.length>=2)out.push({q:"Nomina un calciatore che ha giocato nel club "+club.name+".",level:a.length>=5?"easy":"normal",a});
   }
+  // Use familiar, verified club rosters to fill the beginner pool for each league.
+  for(const [clubName,...names] of (rosters[theme]||[])){
+   const club=c.findClub(clubName);if(!club)continue;
+   const actual=names.filter(name=>{const player=c.findPlayer(name);return player&&player.clubs.some(n=>c.norm(n)===c.norm(club.name))});
+   if(actual.length>=2){const a=actual.map((n,i)=>[n,points(n,i)]);out.push({q:"Nomina un calciatore che ha giocato nel club "+club.name+".",level:"easy",a},{q:"Quale calciatore ha vestito la maglia del club "+club.name+"?",level:"easy",a});}
+  }
   for(const player of c.players.values()){
    const clubs=player.clubs.filter(inTheme);
    if(clubs.length<2)continue;
@@ -110,10 +116,11 @@ const FootQuizSettings=(()=>{
  function selectQuestions(original,settings,random=Math.random){
   const s=normalize(settings);
   const related={serieA:/Serie A|campionato italiano|Juventus|Milan|Inter|Roma|Napoli/i,liga:/Real Madrid|Barcellona|Liga spagnola/i,premier:/Premier League|Chelsea|Liverpool|Arsenal/i,bundes:/Bundesliga|Bayern Monaco/i,ligue1:/Ligue 1|Paris Saint-Germain|Marsiglia/i,scotland:/Rangers|Celtic|scozzese/i};
-  const source=s.theme==="all"?[...original.map(enrich),...bank()]:[...original.filter(q=>related[s.theme]?.test(q.q)).map(enrich),...bank(s.theme)];
+  const classify=q=>{if(q.level)return q;const historic=/prima del 2000|prima del 1990|prima del 1989|prima del 1980|tra il 1956 e il 1989|dal 1930 al 1970/i.test(q.q);return {...q,level:historic?"hard":"easy"}};
+  const source=s.theme==="all"?[...original.map(classify).map(enrich),...bank()]:[...original.filter(q=>related[s.theme]?.test(q.q)).map(classify).map(enrich),...bank(s.theme)];
   const unique=[...new Map(source.map(q=>[q.q,q])).values()];
   const preferred=shuffle(unique.filter(q=>q.level===s.level),random);
-  const base=[...preferred,...shuffle(unique.filter(q=>q.level!==s.level),random)];
+  const base=s.level==="easy"?preferred:[...preferred,...shuffle(unique.filter(q=>q.level!==s.level),random)];
   const transfers=typeof module!=="undefined"&&module.exports?require("./transfer-quiz.js"):typeof FootTransferQuiz!=="undefined"?FootTransferQuiz:null;
   if(!transfers)return base.slice(0,s.rounds);
   const added=transfers.select(s.theme,s.level,Math.floor(s.rounds/2),random);

@@ -23,13 +23,14 @@
    el("p",k==="formation"?"Completa gli undici titolari delle grandi finali. Clicca sulle maglie vuote e trova i nomi con l’impiccato.":"Confronta i picchi di carriera e costruisci la serie più lunga. Una risposta sbagliata chiude la sfida in singolo."));
   hero.append(intro,art);body.append(hero);
   const settings=el("div",undefined,"special-settings");settings.append(el("h3","Prepara la partita"));
+  const [levelWrap,level]=field("Difficoltà",[["easy","Facile · campioni famosi"],["normal","Normale"],["hard","Difficile"]]);
   const [competitionWrap,competition]=field("Competizione",[["all","Tutte"],["Mondiale","Mondiale"],["Europeo","Europeo"],["Champions League","Champions League"]]);
   const [countWrap,count]=field("Round online",[["5","5"],["10","10"],["20","20"]]);
-  const [nameWrap,name]=fieldName();settings.append(nameWrap);
+  const [nameWrap,name]=fieldName();settings.append(nameWrap,levelWrap);
   if(k==="formation")settings.append(competitionWrap);else settings.append(countWrap,el("p","In singolo la serie è infinita. In 1 vs 1 vince la serie più lunga. Picchi storici dell’archivio selezionato.","special-note"));
   body.append(settings);
   const error=el("p","","special-note");error.setAttribute("role","status");
-  const config=()=>({mode:k,competition:k==="formation"?competition.value:"all",count:k==="formation"?5:Number(count.value),name:name.value.trim()||"Giocatore"});
+  const config=()=>({mode:k,level:level.value,competition:k==="formation"?competition.value:"all",count:k==="formation"?5:Number(count.value),name:name.value.trim()||"Giocatore"});
   const actions=el("div",undefined,"special-actions");
   actions.append(button("▶ Gioca da solo",()=>solo(config(),error),"primary"),button("Crea stanza 1 vs 1",()=>online({action:"create",...config()},error)));
   const join=el("details",undefined,"special-join");join.append(el("summary","Hai un codice stanza?"));
@@ -41,9 +42,9 @@
  async function solo(c,error){
   const gen=generation;error.textContent="Preparazione…";
   try{
-   if(kind==="market"){startMarketSolo();return}
+   if(kind==="market"){startMarketSolo(c.level);return}
    let rounds,dataMode="historical";
-   if(kind==="formation")rounds=G.formation(c.count,c.competition);
+   if(kind==="formation")rounds=G.formation(c.count,c.competition,Math.random,c.level);
    else{
     let data={mode:"historical",players:FootPeaks};
     try{if(location.protocol!=="file:")data=await call({action:"market"})}catch{}
@@ -101,8 +102,8 @@
   const copy=el("div");copy.append(el("small",ok===null?"ESITO ROUND":ok?"RISPOSTA CORRETTA":"RISPOSTA ERRATA","result-kicker"),el("strong",title),el("p",detail));
   box.append(mark,copy);return box;
  }
- function startMarketSolo(){
-  const first=G.market(1)[0];local={current:first,streak:0,best:bestSaved(),recent:[first.left.name,first.right.name]};renderMarketSolo();
+ function startMarketSolo(level="normal"){
+  const pool=G.marketPlayers(level),first=G.market(1,pool)[0];local={current:first,streak:0,best:bestSaved(),recent:[first.left.name,first.right.name],level};renderMarketSolo();
  }
  function renderMarketSolo(){
   const s=local,r=s.current;body.replaceChildren();
@@ -112,7 +113,7 @@
    body.replaceChildren();body.append(resultBanner(!!result.points,result.points?"Serie a "+s.streak:"Serie terminata",result.points?"Continua per superare il tuo record.":"Hai raggiunto una serie di "+s.streak+". Record personale "+s.best+"."));
    feedback(r,result);
    if(result.points)body.append(button("Prossimo confronto →",()=>{
-    s.current=G.marketNext(r.right,s.recent);s.recent=[...s.recent,s.current.right.name].slice(-6);renderMarketSolo();
+    s.current=G.marketNext(r.right,s.recent,s.level);s.recent=[...s.recent,s.current.right.name].slice(-6);renderMarketSolo();
    },"primary"));
    else body.append(button("Riprova il record",startMarketSolo,"primary"));
   });
@@ -160,3 +161,4 @@
  document.querySelectorAll("[data-special]").forEach(b=>b.onclick=()=>{setup(b.dataset.special);dialog.showModal()});
  $("specialClose").onclick=close;dialog.addEventListener("cancel",e=>{e.preventDefault();close()});
 })();
+

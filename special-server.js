@@ -18,7 +18,7 @@ function view(r,p){
  if(r.phase==="play"&&r.mode==="formation"&&p.hangRound!==r.round){p.hangRound=r.round;p.hang=hang.create(current.missing.map(i=>current.lineup[i]))}
  const question=r.phase==="play"?game.publicRound(current):null;
  if(question&&r.mode==="formation")question.hang=hang.view(p.hang);
- return {id:r.id,code:r.code,phase:r.phase,round:r.round,total:r.rounds.length,deadline:r.deadline,now:Date.now(),you:p.id,mode:r.mode,dataMode:r.dataMode,
+ return {id:r.id,code:r.code,phase:r.phase,round:r.round,total:r.rounds.length,deadline:r.deadline,now:Date.now(),you:p.id,mode:r.mode,level:r.level,dataMode:r.dataMode,
   question,
   solution:r.phase==="reveal"||r.phase==="end"?{round:current,results:r.players.map(x=>x.result)}:null,
   players:r.players.map(x=>({name:x.name,score:x.score,streak:x.streak,best:x.best})),answered:p.answer!==null};
@@ -37,13 +37,13 @@ async function handle(req,res){
   if(d.action==="create"||d.action==="join"){
    const name=String(d.name||"Giocatore").trim().slice(0,24)||"Giocatore";let r;
    if(d.action==="create"){
-    const mode=d.mode==="market"?"market":"formation",count=[10,20].includes(Number(d.count))?Number(d.count):5;
+    const mode=d.mode==="market"?"market":"formation",count=[10,20].includes(Number(d.count))?Number(d.count):5,level=["easy","normal","hard"].includes(d.level)?d.level:"normal";
     let rounds,dataMode="historical";
-    if(mode==="market"){const data=await marketData();dataMode=data.mode;rounds=game.market(count,data.players)}
-    else rounds=game.formation(5,["Mondiale","Europeo","Champions League"].includes(d.competition)?d.competition:"all");
+    if(mode==="market"){const data=await marketData();dataMode=data.mode;rounds=game.market(count,game.marketPlayers(level))}
+    else rounds=game.formation(5,["Mondiale","Europeo","Champions League"].includes(d.competition)?d.competition:"all",Math.random,level);
     if(rounds.length<(mode==="formation"?5:count)){send(503,{error:"Dati insufficienti per la partita."});return}
     let code;do{code=crypto.randomBytes(3).toString("hex").toUpperCase()}while(rooms.has(code));
-    r={id:crypto.randomUUID(),code,mode,dataMode,rounds,round:0,phase:"wait",deadline:0,created:Date.now(),players:[]};rooms.set(code,r);
+    r={id:crypto.randomUUID(),code,mode,level,dataMode,rounds,round:0,phase:"wait",deadline:0,created:Date.now(),players:[]};rooms.set(code,r);
    }else{
     r=rooms.get(String(d.code||"").toUpperCase());
     if(!r||r.phase!=="wait"||r.players.length!==1||r.mode!==d.mode){send(400,{error:"Stanza non disponibile."});return}

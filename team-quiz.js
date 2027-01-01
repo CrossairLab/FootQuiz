@@ -800,12 +800,22 @@ function teamRounds(level,count=10,random=Math.random,theme="all"){
   const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const countries={serieA:"italy",liga:"spain",premier:"england",bundes:"germany",ligue1:"france",scotland:"scotland"};
   const pool=FootTeams.filter(t=>theme==="all"||!countries[theme]||t.country===countries[theme]);
-  const chosen=[...shuffle(pool.filter(t=>t.level===level)),...shuffle(pool.filter(t=>t.level!==level))].slice(0,count);
+  const familiar={
+    italy:new Set(["Juventus","Inter","Milan","Napoli","Roma","Lazio","Atalanta","Fiorentina","Bologna","Parma"]),
+    spain:new Set(["Real Madrid","Barcellona","Atlético Madrid","Siviglia","Valencia","Villarreal","Real Sociedad","Athletic Bilbao","Betis","Girona"]),
+    england:new Set(["Arsenal","Liverpool","Manchester City","Manchester United","Chelsea","Tottenham","Aston Villa","Newcastle United","Everton","West Ham"]),
+    germany:new Set(["Bayern Monaco","Borussia Dortmund","Bayer Leverkusen","RB Lipsia","Eintracht Francoforte","Borussia Mönchengladbach","Stoccarda","Wolfsburg","Schalke 04","Werder Brema"]),
+    france:new Set(["Paris Saint-Germain","Marsiglia","Lione","Monaco","Lille","Nizza","Rennes","Lens","Montpellier","Nantes"]),
+    scotland:new Set(["Rangers","Celtic","Aberdeen","Hearts","Hibernian","Dundee","Dundee United","Kilmarnock","Motherwell","St Mirren"])
+  };
+  const isEasy=t=>t.level==="easy"||familiar[t.country]?.has(t.name);
+  const selectedPool=level==="easy"?pool.filter(isEasy):pool;
+  const chosen=level==="easy"?shuffle(selectedPool).slice(0,count):[...shuffle(pool.filter(t=>t.level===level)),...shuffle(pool.filter(t=>t.level!==level))].slice(0,count);
   return chosen.map(t=>{
-    let others=pool.filter(x=>x.id!==t.id);
-    let preferred=shuffle(others.filter(x=>x.country===t.country&&x.level===level));
+    let others=selectedPool.filter(x=>x.id!==t.id);
+    let preferred=shuffle(others.filter(x=>x.country===t.country&&(level==="easy"?isEasy(x):x.level===level)));
     let nearby=shuffle(others.filter(x=>x.country===t.country&&x.level!==level));
-    let rest=shuffle(others.filter(x=>x.country!==t.country&&x.level===level));
+    let rest=shuffle(others.filter(x=>x.country!==t.country&&(level==="easy"?isEasy(x):x.level===level)));
     let options=shuffle([t.name,...[...preferred,...nearby,...rest].slice(0,4).map(x=>x.name)]);
     return {type:"badge",q:"Di quale squadra è questo stemma?",image:t.image,options,a:[[t.name,1]]};
   });
