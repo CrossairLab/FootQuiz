@@ -64,7 +64,7 @@
  function status(msg){let s=body.querySelector(".special-status");if(!s){s=el("p","","special-status");body.append(s)}s.textContent=msg}
  function header(round,total,score,dataMode){
   const line=el("div",undefined,"special-head");line.append(el("strong","Round "+(round+1)+" / "+total),el("strong",score+" pt"));body.append(line);
-  if(kind==="market")body.append(el("p","Picchi di carriera · archivio Transfermarkt","special-note"),link("Dati storici · aggiornamento giugno 2026","https://github.com/dcaribou/transfermarkt-datasets"));
+  if(kind==="market")body.append(el("p","Picchi di carriera · archivio Transfermarkt","special-note"),link("Fonte dati · archivio al 6 luglio 2026","https://github.com/dcaribou/transfermarkt-datasets"));
   
  }
  function drawQuestion(q,submit){
@@ -78,7 +78,7 @@
   }else{
    const cards=el("div",undefined,"market-cards peak-cards");
    for(const [i,p] of [q.left,q.right].entries()){
-    const card=el("div",undefined,"market-player"),img=el("img");img.src=p.image;img.alt=p.name;
+    const card=el("div",undefined,"market-player"),img=el("img");img.src=p.image||"player-silhouette.svg";img.alt=p.name;img.onerror=()=>{img.onerror=null;img.src="player-silhouette.svg"};
     card.append(el("small",i===0?"PICCO NOTO":"DA INDOVINARE","peak-label"),img,el("strong",p.name));
     if(i===0)card.append(el("b",money(p.value)),link("Fonte del picco",p.peakSource));
     else card.append(el("b","? €","peak-hidden"));

@@ -216,6 +216,8 @@ const clubAliases={"Ronaldo":"Ronaldo Nazário","Barcelona":"Barcellona","Intern
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const players=new Map(),clubs=new Map();
 for(const row of rows){const [name,...raw]=row.split("|");const key=norm(name);if(players.has(key))continue;const unique=[...new Set(raw.map(c=>clubAliases[c]||c))];players.set(key,{name,clubs:unique});for(const club of unique){let k=norm(club);if(!clubs.has(k))clubs.set(k,{name:club,players:[]});clubs.get(k).players.push(name)}}
+const archive=typeof module!=="undefined"&&module.exports?require("./player-archive.js"):typeof FootPlayerArchive!=="undefined"?FootPlayerArchive:null;
+if(archive){for(const p of archive.players){const key=norm(p.name),existing=players.get(key),list=existing?existing.clubs:[],seen=new Set(list.map(norm));for(const c of p.playedClubs||[])if(!seen.has(norm(c))){list.push(c);seen.add(norm(c))}const record=existing||{name:p.name,clubs:list};players.set(key,record);for(const club of p.playedClubs||[]){const k=norm(club);if(!clubs.has(k))clubs.set(k,{name:club,players:[]});const names=clubs.get(k).players;if(!names.some(n=>norm(n)===key))names.push(record.name)}}for(const p of archive.squads){const key=norm(p.name);if(!players.has(key))players.set(key,{name:p.name,clubs:[]})}}
 function findPlayer(name){return players.get(norm(name))}
 function findClub(name){return clubs.get(norm(clubAliases[name]||name))}
 const extraAliases={"Ronaldo Nazário":["Ronaldo","R9","Ronaldo il Fenomeno","Ronaldo Luís Nazário de Lima"],"Federico Chiesa":["Chiesa"],"Gonzalo Higuaín":["Higuain"],"Raúl":["Raul"],"Cristiano Ronaldo":["CR7"],"Kylian Mbappé":["Mbappe"]};

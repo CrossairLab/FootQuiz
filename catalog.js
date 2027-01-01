@@ -18,8 +18,8 @@ const FootCatalog=(()=>{
   ["Gonzalo Higuaín","Rangers","Celtic","Aberdeen","Hearts","Hibernian","Dundee","Dundee United","Kilmarnock","Motherwell","St Mirren","St Johnstone","Ross County","Partick Thistle","Falkirk"].forEach(n=>groups[n==="Gonzalo Higuaín"?"player":"club"].add(n));
   const normalize=name=>String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
   const same=(a,b)=>normalize(a)===normalize(b);
-  const transfer=typeof module!=="undefined"&&module.exports?require("./transfers-data.js"):typeof FootTransferData!=="undefined"?FootTransferData:null;
-  const transferNames=transfer?{player:transfer.players.map(p=>p[0]),club:transfer.clubs}:null;
+  const transfer=typeof module!=="undefined"&&module.exports?require("./transfer-quiz.js"):typeof FootTransferQuiz!=="undefined"?FootTransferQuiz:null;
+  const transferNames=transfer?{player:transfer.playerNames(),club:transfer.clubList()}:null;
   const normalized=new Map();
   function candidates(q,query){
     const names=options(q);

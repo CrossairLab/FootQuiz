@@ -1,6 +1,7 @@
 const FootTrisData=(()=>{
  const node=typeof module!=="undefined"&&module.exports;
  const careers=node?require("./careers.js"):FootCareers,finals=node?require("./finals-data.js"):FootFinalsData;
+ const archive=node?require("./player-archive.js"):typeof FootPlayerArchive!=="undefined"?FootPlayerArchive:null;
  const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const aliases={"Ronaldo":"Ronaldo Nazário","Ronaldo Luís Nazário de Lima":"Ronaldo Nazário","CR7":"Cristiano Ronaldo","Mbappé":"Kylian Mbappé","Chiesa":"Federico Chiesa","Higuaín":"Gonzalo Higuaín","Barcelona":"Barcellona","Bayern Munich":"Bayern Monaco","Manchester City FC":"Manchester City"};
  const clubAliases={"Barcelona":"Barcellona","Bayern München":"Bayern Monaco","Bayern Munich":"Bayern Monaco","PSG":"Paris Saint-Germain","Olympique Marseille":"Marsiglia","Olympique Marsiglia":"Marsiglia","Olympique Lione":"Lione","Internazionale":"Inter","Real Madrid CF":"Real Madrid","Man City":"Manchester City","Man United":"Manchester United"};
@@ -204,6 +205,7 @@ Tim Howard|Stati Uniti|Manchester United,Everton
   p.tags.add(id);
  }
  for(const p of careers.players.values()){const a=person(p.name);p.clubs.forEach(c=>tag(a,"c",c))}
+ if(archive){for(const p of archive.players)if(p.nation){const a=person(p.name);tag(a,"n",p.nation)}for(const p of archive.squads)if(p.nation){const a=person(p.name);tag(a,"n",p.nation)}}
  for(const line of manual){const [name,nation,clubs,ts]=line.split("|"),p=person(name);tag(p,"n",nation);clubs.split(",").forEach(c=>tag(p,"c",c));if(ts)ts.split(",").forEach(t=>tag(p,"t",t))}
  for(const f of finals)for(let side=0;side<2;side++){
   const team=f.teams[side],type=f.competition==="Champions League"?"c":"n",t=f.competition==="Mondiale"?"wc":f.competition==="Europeo"?"eu":"cl";

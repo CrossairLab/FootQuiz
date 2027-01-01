@@ -184,6 +184,7 @@ main{max-width:1320px}
 @media(max-width:520px){.tris-hero{grid-template-columns:1fr 82px;padding:14px}.tris-art span{font-size:.8rem}.tris-grid{gap:4px;grid-template-columns:minmax(53px,.8fr) repeat(3,minmax(0,1fr))}.tris-cell{min-height:65px;aspect-ratio:auto}.tris-levels{grid-template-columns:1fr}.tris-level{flex-direction:row;align-items:center;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.tris-hero,.tris-result{animation:none}}
 .tris-correct{color:#7be4ae!important;animation:result-in .25s ease both}.tris-wrong{color:#ff9797!important;animation:result-in .25s ease both}
+
 /* Pitch grid and category illustrations */
 .tris-field{position:relative;isolation:isolate;overflow:hidden;padding:15px 10px;border:2px solid #b3e3be;border-radius:20px;background:repeating-linear-gradient(0deg,#185e41 0 74px,#1e704b 74px 148px);box-shadow:inset 0 0 28px #06190c88,0 12px 30px #0003}
 .tris-field:before{content:"";position:absolute;z-index:-1;inset:10px;border:1px solid #d8f4dc8c;border-radius:4px;pointer-events:none}
@@ -207,7 +208,6 @@ main{max-width:1320px}
 @media(max-width:520px){.tris-field{padding:9px 5px;border-radius:14px}.tris-grid{grid-template-columns:minmax(66px,.9fr) repeat(3,minmax(0,1fr));gap:4px}.tris-criterion{min-height:77px;padding:5px 2px}.criterion-icon{min-height:27px}.criterion-icon img{width:28px;height:28px}.criterion-trophy{width:32px!important;height:32px!important}.criterion-icon .criterion-flag{font-size:23px}.tris-cell{min-height:76px}.tris-field:after{width:100px;height:100px}}
 @media(prefers-reduced-motion:reduce){.cell-X strong,.cell-O strong{animation:none}}
 
-
 /* Football Center: match hub and virtual wager slip */
 #footballCenter{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(110px,.5fr) auto;align-items:center;gap:22px;min-height:180px;padding:24px 28px;border-color:#31544e;background:radial-gradient(ellipse at 68% 50%,#1d624b99,transparent 35%),linear-gradient(115deg,#102232,#14352f 58%,#112238);box-shadow:0 16px 38px #03100e66;overflow:hidden}
 #footballCenter:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff05 52%,transparent 80%);pointer-events:none}
@@ -226,3 +226,18 @@ main{max-width:1320px}
 @media(max-width:760px){#footballCenter{grid-template-columns:minmax(0,1fr) 100px;gap:12px;padding:19px}.center-banner-art{grid-column:2;grid-row:1}.center-banner-copy{grid-column:1;grid-row:1}#footballCenter>.primary{grid-column:1/-1;justify-self:start}.slip-controls{grid-template-columns:1fr 1fr}.slip-controls>button{grid-column:1/-1;justify-self:stretch}.market-label{width:100%}}
 @media(max-width:520px){#footballCenter{grid-template-columns:minmax(0,1fr) 70px;padding:16px}.center-badges span{font-size:.64rem}.center-orbit{width:72px;height:72px}.orbit-two{width:52px;height:52px}.center-live{right:-2%;top:5%;font-size:.55rem}.fixture-title{gap:5px}.fixture-title>span{max-width:35%;font-size:.89rem}.team-crest{width:24px;height:24px}.slip-panel{padding:12px}.slip-pick{grid-template-columns:26px minmax(0,1fr) auto 26px;gap:6px;font-size:.78rem}.slip-controls{grid-template-columns:1fr}.slip-controls>button{grid-column:auto}.standings-table{font-size:12px}.standing-team{min-width:100px;gap:5px}.standing-team img{width:21px;height:21px}}
 @media(prefers-reduced-motion:reduce){.center-ball{animation:none}}
+/* Compact Football Center feature */
+#footballCenter{grid-template-columns:minmax(0,1fr) 150px auto;align-items:center;gap:18px;min-height:132px;padding:14px 20px;overflow:hidden}
+#footballCenter .center-banner-copy h3{margin:5px 0 3px;font-size:clamp(1.12rem,2.1vw,1.55rem)}
+#footballCenter .center-banner-copy p{font-size:.84rem;line-height:1.35;max-width:520px}
+#footballCenter .center-badges{gap:7px;margin-top:8px}
+#footballCenter .center-badges span{font-size:.64rem;padding:4px 7px}
+#footballCenter>.primary{white-space:nowrap;padding:11px 14px;font-size:.84rem}
+#footballCenter .center-banner-art{min-height:104px;display:flex;align-items:center;justify-content:center;position:relative;padding:0 12px}
+#footballCenter .center-player{position:relative;width:65px;height:78px;object-fit:cover;object-position:top;border:2px solid #d5f7df;border-radius:17px;box-shadow:0 8px 20px #0006;transition:transform .22s ease}
+#footballCenter .center-player+.center-player{margin-left:-17px}
+#footballCenter .player-one{transform:rotate(-8deg) translateY(4px)}#footballCenter .player-two{z-index:1;transform:translateY(-5px)}#footballCenter .player-three{transform:rotate(8deg) translateY(4px)}
+#footballCenter:hover .player-one{transform:rotate(-11deg) translateY(1px)}#footballCenter:hover .player-two{transform:translateY(-9px)}#footballCenter:hover .player-three{transform:rotate(11deg) translateY(1px)}
+#footballCenter .center-live{z-index:2;right:-3px;top:-2px}
+@media(max-width:760px){#footballCenter{grid-template-columns:minmax(0,1fr) 100px;gap:12px;padding:14px}#footballCenter .center-banner-art{grid-column:2;grid-row:1;min-height:88px;padding:0 4px}#footballCenter .center-player{width:48px;height:61px;border-radius:13px}#footballCenter .center-player+.center-player{margin-left:-16px}#footballCenter>.primary{grid-column:1/-1;justify-self:start}}
+@media(max-width:520px){#footballCenter{grid-template-columns:minmax(0,1fr) 75px;padding:13px}#footballCenter .center-banner-copy p{font-size:.77rem}#footballCenter .center-player{width:42px;height:55px}#footballCenter .center-live{right:-7px;font-size:.5rem}}

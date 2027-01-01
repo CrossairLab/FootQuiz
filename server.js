@@ -33,7 +33,7 @@ function state(r,token){
 function respond(res,status,data){res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});res.end(JSON.stringify(data))}
 function add(r,name,title,icon,photo,accountId){const token=crypto.randomBytes(18).toString("hex");r.players.push({token,id:r.players.length,name,accountId,title:String(title||"Esordiente").slice(0,40),icon:String(icon||"⚽").slice(0,8),photo:typeof photo==="string"&&photo.startsWith("data:image/jpeg;base64,")&&photo.length<100000?photo:"",score:0,answer:null,last:null});return token}
 function start(r){if(r.players.length===r.capacity){r.phase="play";r.deadline=Date.now()+duration}}
-const files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/app.js":"app.js","/transfers-data.js":"transfers-data.js","/transfer-quiz.js":"transfer-quiz.js","/transfer-ui.js":"transfer-ui.js","/finals-data.js":"finals-data.js","/market-snapshot.js":"market-snapshot.js","/special-games.js":"special-games.js","/foottris-trophy.svg":"foottris-trophy.svg","/foottris-data.js":"foottris-data.js","/foottris.js":"foottris.js","/foottris-ui.js":"foottris-ui.js","/peaks.js":"peaks.js","/pitch.js":"pitch.js","/hangman.js":"hangman.js","/pitch-ui.js":"pitch-ui.js","/special-ui.js":"special-ui.js","/careers.js":"careers.js","/quiz-settings.js":"quiz-settings.js","/quiz-ui.js":"quiz-ui.js","/profile.js":"profile.js","/questions.js":"questions.js","/catalog.js":"catalog.js","/team-quiz.js":"team-quiz.js","/predictions.js":"predictions.js","/account.js":"account.js","/logo.png":"logo.png","/home-ui.js":"home-ui.js","/stadium.svg":"stadium.svg","/community-ui.js":"community-ui.js"};
+const files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/app.js":"app.js","/player-archive.js":"player-archive.js","/player-silhouette.svg":"player-silhouette.svg","/transfers-data.js":"transfers-data.js","/transfer-quiz.js":"transfer-quiz.js","/transfer-ui.js":"transfer-ui.js","/finals-data.js":"finals-data.js","/market-snapshot.js":"market-snapshot.js","/special-games.js":"special-games.js","/foottris-trophy.svg":"foottris-trophy.svg","/foottris-data.js":"foottris-data.js","/foottris.js":"foottris.js","/foottris-ui.js":"foottris-ui.js","/peaks.js":"peaks.js","/pitch.js":"pitch.js","/hangman.js":"hangman.js","/pitch-ui.js":"pitch-ui.js","/special-ui.js":"special-ui.js","/careers.js":"careers.js","/quiz-settings.js":"quiz-settings.js","/quiz-ui.js":"quiz-ui.js","/profile.js":"profile.js","/questions.js":"questions.js","/catalog.js":"catalog.js","/team-quiz.js":"team-quiz.js","/predictions.js":"predictions.js","/account.js":"account.js","/logo.png":"logo.png","/home-ui.js":"home-ui.js","/stadium.svg":"stadium.svg","/community-ui.js":"community-ui.js"};
 const types={".webmanifest":"application/manifest+json",".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".png":"image/png",".svg":"image/svg+xml",".jpg":"image/jpeg"};
 http.createServer(async(req,res)=>{
   const url=new URL(req.url,"http://localhost");
@@ -109,13 +109,3 @@ http.createServer(async(req,res)=>{
   }catch{respond(res,400,{error:"Richiesta non valida."})}
 }).listen(Number(process.env.PORT)||3000,process.env.HOST||"0.0.0.0",()=>console.log("FootQuiz disponibile su http://localhost:"+(process.env.PORT||3000)));
 setInterval(()=>{for(const [code,r] of rooms){if(Date.now()-r.created>2*60*60*1000 || (r.phase==="wait"&&Date.now()-r.created>15*60*1000))rooms.delete(code)}},60000).unref();
-
-
-
-
-
-
-
-
-
-

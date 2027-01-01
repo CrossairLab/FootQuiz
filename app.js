@@ -27,7 +27,7 @@ function clearTimers(){clearInterval(timer);clearInterval(poll);timer=null;poll=
 function reset(){generation++;clearTimers();session=null;local=null;phase="";key="";busy=false;screen("home")}
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{
   mode=b.dataset.mode;
-  if(mode==="ai"||mode==="ai3"||mode==="teamAI")openDifficulty();
+  if(mode==="ai"||mode==="teamAI")openDifficulty();
   else{ $("nickname").value=lobbyName(); $("lobbyTitle").textContent=mode==="teamOnline"?"Indovina la squadra online":mode==="duel"?"Duello 1 vs 1":"Triangolare 1 vs 1 vs 1";configureQuizUI(mode,"room");$("lobbyForm").hidden=false;$("waiting").hidden=true;$("error").textContent=location.protocol==="file:"?"Per le stanze online avvia il server con npm start.":"";screen("lobby") }
 });
 function lobbyName(){
