@@ -184,3 +184,25 @@ main{max-width:1320px}
 @media(max-width:520px){.tris-hero{grid-template-columns:1fr 82px;padding:14px}.tris-art span{font-size:.8rem}.tris-grid{gap:4px;grid-template-columns:minmax(53px,.8fr) repeat(3,minmax(0,1fr))}.tris-cell{min-height:65px;aspect-ratio:auto}.tris-levels{grid-template-columns:1fr}.tris-level{flex-direction:row;align-items:center;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.tris-hero,.tris-result{animation:none}}
 .tris-correct{color:#7be4ae!important;animation:result-in .25s ease both}.tris-wrong{color:#ff9797!important;animation:result-in .25s ease both}
+/* Pitch grid and category illustrations */
+.tris-field{position:relative;isolation:isolate;overflow:hidden;padding:15px 10px;border:2px solid #b3e3be;border-radius:20px;background:repeating-linear-gradient(0deg,#185e41 0 74px,#1e704b 74px 148px);box-shadow:inset 0 0 28px #06190c88,0 12px 30px #0003}
+.tris-field:before{content:"";position:absolute;z-index:-1;inset:10px;border:1px solid #d8f4dc8c;border-radius:4px;pointer-events:none}
+.tris-field:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #d8f4dc6b;border-radius:50%;pointer-events:none}
+.tris-grid{position:relative;z-index:1;grid-template-columns:minmax(83px,.88fr) repeat(3,minmax(0,1fr));gap:7px}
+.tris-corner{background:#0d2923df;color:#b5d1c5}
+.tris-criterion{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:84px;padding:7px 4px;border:1px solid #b4e5c777;background:linear-gradient(150deg,#12362feF,#102a2bdf);color:#eaf7ed;box-shadow:0 3px 10px #081d1a42}
+.criterion-icon{display:grid;place-items:center;min-height:32px}
+.criterion-icon img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 3px 3px #0005)}
+.criterion-trophy{width:39px!important;height:39px!important}
+.criterion-icon .criterion-flag{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif;font-size:27px;line-height:1;filter:drop-shadow(0 2px 2px #0005)}
+.criterion-monogram{display:grid;place-items:center;width:34px;height:34px;border:2px solid #e8c66d;border-radius:45% 45% 50% 50%;background:linear-gradient(145deg,#334b6a,#172d44);color:#ffe28c;font-size:.62rem;font-weight:900}
+.tris-criterion small{color:#8fdbb2;font-size:.55rem;letter-spacing:.1em}
+.tris-criterion strong{font-size:clamp(.65rem,1.8vw,.9rem);line-height:1.15;overflow-wrap:anywhere}
+.tris-cell{border-color:#d6efda7a;background:linear-gradient(145deg,#153f37ee,#102e29ef);box-shadow:0 4px 12px #071a1666}
+.tris-cell:not(:disabled):hover{background:linear-gradient(145deg,#215d4fee,#154638ef);border-color:#ffe08b}
+.tris-cell strong{font-family:"Arial",sans-serif;font-size:clamp(1.7rem,5vw,2.7rem);font-weight:900;text-shadow:0 3px 8px #0006}
+.cell-X strong,.cell-O strong{animation:tris-stamp .35s cubic-bezier(.16,.9,.28,1.3) both}
+.cell-X{background:linear-gradient(145deg,#164c3fee,#123c32ef)}.cell-O{background:linear-gradient(145deg,#214f5fee,#163c47ef)}
+@keyframes tris-stamp{from{opacity:0;transform:scale(.3) rotate(-18deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@media(max-width:520px){.tris-field{padding:9px 5px;border-radius:14px}.tris-grid{grid-template-columns:minmax(66px,.9fr) repeat(3,minmax(0,1fr));gap:4px}.tris-criterion{min-height:77px;padding:5px 2px}.criterion-icon{min-height:27px}.criterion-icon img{width:28px;height:28px}.criterion-trophy{width:32px!important;height:32px!important}.criterion-icon .criterion-flag{font-size:23px}.tris-cell{min-height:76px}.tris-field:after{width:100px;height:100px}}
+@media(prefers-reduced-motion:reduce){.cell-X strong,.cell-O strong{animation:none}}

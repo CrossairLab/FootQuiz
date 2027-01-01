@@ -66,6 +66,24 @@
   try{const d=await call({action:pass?"pass":"move",...session,cell,name});if(gen===generation){state=d.state;deadline=state.deadline;render()}}
   catch(e){notice(e.message)}finally{busy=false}
  }
+
+ function criterion(id){
+  const c=FootTrisData.byCriterion.get(id),item=el("div",undefined,"tris-criterion "+(c?"criterion-"+c.type:""));
+  if(!c)return item;
+  const icon=el("span",undefined,"criterion-icon");icon.setAttribute("aria-hidden","true");
+  if(c.type==="t"){
+   const img=el("img");img.src="/foottris-trophy.svg";img.alt="";img.className="criterion-trophy trophy-"+id.slice(2);icon.append(img);
+  }else if(c.type==="n"){
+   icon.append(el("span",flags[FootTrisData.norm(c.label)]||"⚽","criterion-flag"));
+  }else{
+   const team=typeof FootTeams!=="undefined"&&FootTeams.find(t=>FootTrisData.norm(t.name)===FootTrisData.norm(c.label));
+   if(team){const img=el("img");img.src="/"+team.image;img.alt="";img.loading="lazy";icon.append(img)}
+   else icon.append(el("span",c.label.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase(),"criterion-monogram"));
+  }
+  item.append(icon,el("small",c.type==="c"?"CLUB":c.type==="n"?"NAZIONALE":"TROFEO"),el("strong",c.label));
+  item.setAttribute("aria-label",(c.type==="c"?"Club ":c.type==="n"?"Nazionale ":"Trofeo ")+c.label);return item;
+ }
+ const flags={"argentina":"🇦🇷","brasile":"🇧🇷","italia":"🇮🇹","francia":"🇫🇷","spagna":"🇪🇸","germania":"🇩🇪","inghilterra":"🏴","portogallo":"🇵🇹","paesibassi":"🇳🇱","uruguay":"🇺🇾","camerun":"🇨🇲","costadavorio":"🇨🇮","senegal":"🇸🇳","norvegia":"🇳🇴","polonia":"🇵🇱","croazia":"🇭🇷","belgio":"🇧🇪","svezia":"🇸🇪","danimarca":"🇩🇰","ucraina":"🇺🇦","grecia":"🇬🇷","russia":"🇷🇺","repubblicaceca":"🇨🇿","galles":"🏴","scozia":"🏴","irlanda":"🇮🇪","galles":"🏴","austria":"🇦🇹","svizzera":"🇨🇭","gabon":"🇬🇦"};
  function render(){
   if(!state)return;
   const key=JSON.stringify([state.phase,state.board,state.players,state.you]);
@@ -82,16 +100,16 @@
    const win=state.players.find(p=>p.mark===b.winner)?.name;
    body.append(el("div",b.winner==="draw"?"Pareggio":win+" vince!","tris-result"));
   }else body.append(el("p",mine?"Tocca a te. Scegli una casella.":"Turno di "+who+".","tris-turn"));
-  const grid=el("div",undefined,"tris-grid");grid.append(el("div","CRITERI","tris-corner"));
-  for(const id of b.cols)grid.append(el("div",G.label(id),"tris-criterion"));
+  const field=el("div",undefined,"tris-field"),grid=el("div",undefined,"tris-grid");grid.append(el("div","CALCIATORI","tris-corner"));
+  for(const id of b.cols)grid.append(criterion(id));
   for(let row=0;row<3;row++){
-   grid.append(el("div",G.label(b.rows[row]),"tris-criterion"));
+   grid.append(criterion(b.rows[row]));
    for(let col=0;col<3;col++){
     const i=row*3+col,c=b.cells[i],cell=btn("",()=>{selected=i;renderPanel()}, "tris-cell "+(c?"cell-"+c.mark:""));
     cell.disabled=!!c||!mine||!!b.winner;cell.setAttribute("aria-label",G.label(b.rows[row])+" + "+G.label(b.cols[col])+(c?" · "+(c.name||"Non disponibile"):""));
     cell.append(el("strong",c?c.mark:"＋"),el("small",c?(c.name||"Chiusa"):"Scegli"));grid.append(cell);
    }
-  }body.append(grid);
+  }field.append(grid);body.append(field);
   if(b.last){const p=state.players.find(p=>p.mark===b.last.mark);notice(b.last.valid?"✓ "+(p?.name||"Giocatore")+" ha trovato "+b.last.name+".":"× "+(p?.name||"Giocatore")+" ha sbagliato o ha passato. Il turno passa all’avversario.");}
   body.append(el("div",undefined,"tris-panel"));
   if(!b.winner&&mine)body.append(btn("Passa turno",()=>act(-1,"",true)));
