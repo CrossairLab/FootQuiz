@@ -47,7 +47,7 @@ function eventToMatch(e,code){
   if(/HALFTIME|INTERMISSION/.test(name))status="PAUSED";
   const number=v=>v!==undefined&&v!==null&&v!==""&&Number.isFinite(Number(v))?Number(v):null;
   const decimal=v=>{let n=Number(String(v??"").replace("+",""));if(!Number.isFinite(n)||!n)return null;return Number((n>0?1+n/100:1+100/Math.abs(n)).toFixed(3))};
-  const markets=(c.odds||[]).find(o=>o.moneyline?.home&&o.moneyline?.away);
+  const markets=(c.odds||[]).find(o=>o?.moneyline?.home&&o?.moneyline?.away);
   const line=markets?.overUnder??markets?.total?.over?.close?.line?.replace(/^o/i,"");
   const quote=(x)=>decimal(x?.close?.odds??x?.open?.odds);
   const odds=markets?{provider:markets.provider?.displayName||"ESPN",updated:Date.now(),result:{home:quote(markets.moneyline.home),draw:quote(markets.moneyline.draw||markets.drawOdds),away:quote(markets.moneyline.away)},totalLine:Number(line)||2.5,over:quote(markets.total?.over),under:quote(markets.total?.under)}:null;
